@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>مدیریت هوشمند اقساط و بدهی (PWA)</title>
+<title>مدیریت هوشمند اقساط و بدهی (نسخه ۵ - TGJU)</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -23,24 +23,24 @@
     --border: #e2e8f0;
   }
   * { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 85px; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
   header {
     background: var(--primary); color: #fff; padding: 14px 16px;
     position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
-  header h1 { margin: 0; font-size: 16px; }
-  .badge-date { font-size: 12px; background: rgba(255,255,255,0.15); padding: 4px 8px; border-radius: 6px; }
-  .container { max-width: 650px; margin: 0 auto; padding: 12px; }
+  header h1 { margin: 0; font-size: 15px; }
+  .badge-date { font-size: 11px; background: rgba(255,255,255,0.15); padding: 4px 8px; border-radius: 6px; }
+  .container { max-width: 680px; margin: 0 auto; padding: 12px; }
   .card {
     background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 12px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid var(--border);
   }
-  .card-title { font-size: 14px; font-weight: bold; margin: 0 0 10px 0; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
+  .card-title { font-size: 14px; font-weight: bold; margin: 0 0 10px 0; color: var(--primary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .stat-box { background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid var(--border); }
   .stat-label { font-size: 11px; color: var(--muted); }
-  .stat-val { font-size: 14px; font-weight: bold; margin-top: 4px; }
+  .stat-val { font-size: 13px; font-weight: bold; margin-top: 4px; }
   input, select, textarea {
     width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
     font-size: 13px; margin-bottom: 8px; background: #fff;
@@ -48,32 +48,44 @@
   label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 3px; }
   button {
     border: none; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: bold;
-    cursor: pointer; transition: 0.2s;
+    cursor: pointer; transition: 0.15s;
   }
+  button:active { transform: scale(0.98); }
   .btn-primary { background: var(--accent); color: #fff; width: 100%; }
   .btn-success { background: var(--success); color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
   .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 11px; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; padding: 6px 10px; font-size: 11px; }
+  .btn-tgju { background: #0284c7; color: #fff; padding: 6px 10px; font-size: 11px; text-decoration: none; border-radius: 8px; display: inline-block; font-weight: bold; }
   .btn-sm { padding: 6px 10px; font-size: 12px; }
   .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
   .quick-btn-exp { background: #dc2626; color: #fff; padding: 12px 8px; border-radius: 10px; font-size: 13px; box-shadow: 0 2px 6px rgba(220,38,38,0.25); }
   .quick-btn-inc { background: #16a34a; color: #fff; padding: 12px 8px; border-radius: 10px; font-size: 13px; box-shadow: 0 2px 6px rgba(22,163,74,0.25); }
   .alert-box {
     background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
-    padding: 10px; border-radius: 10px; margin-bottom: 12px; font-size: 12px;
+    padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; font-size: 12px; line-height: 1.6;
+  }
+  .warn-alert-box {
+    background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+    padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; font-size: 12px; line-height: 1.6;
   }
   .smart-box {
-    background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
-    padding: 10px; border-radius: 10px; margin-bottom: 12px; font-size: 12px; line-height: 1.6;
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    padding: 10px; border-radius: 10px; margin-bottom: 10px; font-size: 12px; line-height: 1.6;
   }
   .debt-item {
-    border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px;
-    border-right: 5px solid var(--accent); background: #fff;
+    border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin-bottom: 8px;
+    border-right: 6px solid var(--accent); background: #fff;
   }
+  .prio-sens { border-right-color: #991b1b; background: #fffafa; }
   .prio-1 { border-right-color: #dc2626; }
   .prio-2 { border-right-color: #ea580c; }
   .prio-3 { border-right-color: #eab308; }
-  .prio-4 { border-right-color: #16a34a; }
-  .tag { display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #e2e8f0; margin-left: 4px; }
+  .tag { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 5px; background: #e2e8f0; margin-left: 4px; font-weight: bold; }
+  .tag-sens { background: #fee2e2; color: #991b1b; }
+  .tag-p1 { background: #ffedd5; color: #9a3412; }
+  .tag-p2 { background: #fef9c3; color: #854d0e; }
+  .tag-p3 { background: #dcfce7; color: #166534; }
   nav {
     position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border);
     display: flex; justify-content: space-around; padding: 6px 0; z-index: 50; box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
@@ -89,14 +101,17 @@
     position: fixed; inset: 0; background: var(--primary); color: #fff; z-index: 999;
     display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
   }
+  .edit-box {
+    background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; padding: 10px; margin-top: 8px;
+  }
 </style>
 </head>
 <body>
 
 <div id="lock-screen">
   <h2 style="margin-bottom:6px;">🔒 ورود به سیستم مالی شخصی</h2>
-  <p style="font-size:12px; color:#cbd5e1; margin-bottom:16px;" id="lock-hint">رمز عبور ۴ رقمی خود را وارد کنید (پیش‌فرض: 1234)</p>
-  <input type="password" id="pin-input" maxlength="8" placeholder="رمز عبور..." style="max-width:220px; text-align:center; font-size:18px;">
+  <p style="font-size:12px; color:#cbd5e1; margin-bottom:16px;" id="lock-hint">رمز عبور خود را وارد کنید (پیش‌فرض: 1234)</p>
+  <input type="password" id="pin-input" maxlength="12" placeholder="رمز عبور..." style="max-width:220px; text-align:center; font-size:18px; color:#0f172a;">
   <button class="btn-primary" style="max-width:220px;" onclick="unlockApp()">ورود</button>
 </div>
 
@@ -116,7 +131,13 @@
     <div id="alerts-area"></div>
 
     <div class="card">
-      <div class="card-title">📈 نرخ لحظه‌ای طلا و دلار (برای محاسبه بدهی‌ها)</div>
+      <div class="card-title">
+        <span>📈 نرخ لحظه‌ای طلا و دلار (مبنا: TGJU)</span>
+        <div style="display:flex; gap:5px;">
+          <button class="btn-secondary" onclick="syncTgjuRates()">🔄 دریافت از TGJU</button>
+          <a href="https://www.tgju.org/" target="_blank" rel="noopener" class="btn-tgju">🌐 باز کردن TGJU</a>
+        </div>
+      </div>
       <div class="grid-2">
         <div>
           <label>هر گرم طلای ۱۸ عیار (تومان)</label>
@@ -127,14 +148,15 @@
           <input type="number" id="rate-usd" placeholder="مثلا 70000" onchange="saveRates()">
         </div>
       </div>
-      <div id="smart-gold-advice" class="smart-box" style="margin-top:6px; margin-bottom:0;"></div>
+      <div id="rate-status-msg" style="font-size:11px; color:#475569; margin-bottom:6px;"></div>
+      <div id="smart-gold-advice" class="smart-box" style="margin-top:4px; margin-bottom:0;"></div>
     </div>
 
     <div class="card">
       <div class="card-title">📊 تصویر کلی وضعیت مالی شما</div>
       <div class="grid-2">
         <div class="stat-box">
-          <div class="stat-label">موجودی کل حساب‌ها</div>
+          <div class="stat-label">موجودی واقعی کل حساب‌ها</div>
           <div class="stat-val" style="color:var(--success)" id="sum-accounts">۰ تومان</div>
         </div>
         <div class="stat-box">
@@ -153,7 +175,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title">🎯 ترتیب اولویت پرداخت (از حیاتی به عادی)</div>
+      <div class="card-title">🎯 ترتیب اولویت پرداخت (حساس/آبرویی ← ۱ ← ۲ ← ۳)</div>
       <div id="priority-list"></div>
     </div>
   </div>
@@ -166,13 +188,13 @@
         <div>
           <label>نوع تراکنش</label>
           <select id="t-type" onchange="toggleCategoryField()">
-            <option value="EXPENSE">🔴 هزینه / خرج زندگی</option>
-            <option value="INCOME_TAXI">🟢 درآمد مسافرکشی 🚕</option>
-            <option value="INCOME_SALARY">🟢 درآمد حقوق ثابت 💼</option>
+            <option value="EXPENSE">🔴 هزینه / خرج زندگی (کسر از حساب)</option>
+            <option value="INCOME_TAXI">🟢 درآمد مسافرکشی 🚕 (افزایش حساب)</option>
+            <option value="INCOME_SALARY">🟢 درآمد حقوق ثابت 💼 (افزایش حساب)</option>
           </select>
         </div>
         <div>
-          <label>از کدام حساب؟ / به کدام حساب؟</label>
+          <label>انتخاب حساب (الزامی برای کسر یا واریز)</label>
           <select id="t-account"></select>
         </div>
       </div>
@@ -200,7 +222,7 @@
         </div>
       </div>
 
-      <button class="btn-primary" onclick="addTransaction()">✅ ثبت هزینه / درآمد</button>
+      <button class="btn-primary" onclick="addTransaction()">✅ ثبت و اعمال فوری روی مانده حساب</button>
     </div>
 
     <div class="card">
@@ -223,9 +245,11 @@
           <label>به نام چه کسی است؟</label>
           <select id="d-owner">
             <option value="خودم">خودم</option>
-            <option value="مادر">مادر (اولویت بالا)</option>
-            <option value="پدر">پدر (اولویت بالا)</option>
-            <option value="خواهر">خواهر (اولویت بالا)</option>
+            <option value="مادر">مادر</option>
+            <option value="پدر">پدر</option>
+            <option value="خواهر">خواهر</option>
+            <option value="برادر">برادر</option>
+            <option value="همسر">همسر</option>
             <option value="سایر">سایر نزدیکان</option>
           </select>
         </div>
@@ -242,17 +266,17 @@
 
       <div class="grid-2">
         <div>
-          <label>درجه حساسیت / اولویت</label>
+          <label>سطح اولویت پرداخت</label>
           <select id="d-priority">
-            <option value="1">۱ - حیاتی (به نام خانواده / آبرویی)</option>
-            <option value="2">۲ - بانکی پرریسک / ضامن‌دار</option>
-            <option value="3">۳ - طلا و دلار (وابسته به تورم)</option>
-            <option value="4">۴ - قرض نقدی توافقی</option>
+            <option value="0">۰ - حساس و آبرویی (بسیار فوری)</option>
+            <option value="1">۱ - اولویت ۱ (بسیار مهم / خانواده یا ریسک بالا)</option>
+            <option value="2">۲ - اولویت ۲ (مهم / اقساط و طلا و دلار)</option>
+            <option value="3">۳ - اولویت ۳ (عادی / توافقی یا بلندمدت)</option>
           </select>
         </div>
         <div id="field-amount">
-          <label id="lbl-amount">کل مبلغ وام یا تعداد قسط کل</label>
-          <input type="number" step="any" id="d-amount" placeholder="مثلاً مبلغ یا گرم طلا یا دلار">
+          <label id="lbl-amount">مقدار بدهی</label>
+          <input type="number" step="any" id="d-amount" placeholder="مثلاً گرم طلا یا دلار یا مبلغ">
         </div>
       </div>
 
@@ -286,19 +310,19 @@
     </div>
 
     <div class="card">
-      <div class="card-title">📋 لیست کامل وام‌ها و بدهی‌های ثبت‌شده</div>
+      <div class="card-title">📋 لیست کامل وام‌ها و بدهی‌های ثبت‌شده (قابل ویرایش و پرداخت)</div>
       <div id="all-debts-list"></div>
     </div>
   </div>
 
   <div id="tab-accounts" class="tab-content">
     <div class="card">
-      <div class="card-title">🏦 تعریف حساب و مانده اول دوره</div>
+      <div class="card-title">🏦 تعریف یا اصلاح مانده حساب</div>
       <div class="grid-2">
         <input type="text" id="acc-name" placeholder="نام حساب (مثلاً کارت سپه)">
         <input type="number" id="acc-bal" placeholder="موجودی فعلی (تومان)">
       </div>
-      <button class="btn-primary" onclick="addAccount()">افزودن / به‌روزرسانی موجودی حساب</button>
+      <button class="btn-primary" onclick="addAccount()">افزودن / تنظیم مانده حساب</button>
       <div id="accounts-list" style="margin-top:12px;"></div>
     </div>
   </div>
@@ -354,7 +378,7 @@
 
   let state = JSON.parse(localStorage.getItem('finance_app_v1')) || {
     pin: '1234',
-    rates: { gold: 4500000, usd: 70000 },
+    rates: { gold: 4500000, usd: 70000, updatedAt: '' },
     accounts: [
       { id: 1, name: 'کارت سپه', balance: 0 },
       { id: 2, name: 'بانک رسالت', balance: 0 },
@@ -365,13 +389,45 @@
     paidHistory: []
   };
 
+  if (!state.rates) state.rates = { gold: 4500000, usd: 70000, updatedAt: '' };
+  if (!state.accounts) state.accounts = [];
+  if (!state.debts) state.debts = [];
+  if (!state.transactions) state.transactions = [];
+  if (!state.paidHistory) state.paidHistory = [];
+
+  let editingDebtId = null;
+
   function saveState() {
     localStorage.setItem('finance_app_v1', JSON.stringify(state));
     renderAll();
   }
 
   function formatNum(n) {
-    return Math.round(n || 0).toLocaleString('fa-IR');
+    return Math.round(Number(n) || 0).toLocaleString('fa-IR');
+  }
+
+  function getPriorityLabel(p) {
+    const num = Number(p);
+    if (num === 0) return 'حساس و آبرویی';
+    if (num === 1) return 'اولویت ۱';
+    if (num === 2) return 'اولویت ۲';
+    return 'اولویت ۳';
+  }
+
+  function getPriorityClass(p) {
+    const num = Number(p);
+    if (num === 0) return 'prio-sens';
+    if (num === 1) return 'prio-1';
+    if (num === 2) return 'prio-2';
+    return 'prio-3';
+  }
+
+  function getPriorityTagClass(p) {
+    const num = Number(p);
+    if (num === 0) return 'tag tag-sens';
+    if (num === 1) return 'tag tag-p1';
+    if (num === 2) return 'tag tag-p2';
+    return 'tag tag-p3';
   }
 
   function unlockApp() {
@@ -418,7 +474,79 @@
   function saveRates() {
     state.rates.gold = parseFloat(document.getElementById('rate-gold').value) || 0;
     state.rates.usd = parseFloat(document.getElementById('rate-usd').value) || 0;
+    state.rates.updatedAt = getShamsiParts().str + ' (دستی)';
     saveState();
+  }
+
+  function parseTgjuNumber(rawStr) {
+    if (!rawStr) return 0;
+    const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+    const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+    let cleaned = String(rawStr)
+      .replace(/[۰-۹]/g, d => persianDigits.indexOf(d))
+      .replace(/[٠-٩]/g, d => arabicDigits.indexOf(d))
+      .replace(/[^\d]/g, '');
+    return parseInt(cleaned, 10) || 0;
+  }
+
+  async function syncTgjuRates() {
+    const msgEl = document.getElementById('rate-status-msg');
+    msgEl.innerText = 'در حال اتصال به TGJU و خواندن نرخ طلای ۱۸ عیار و دلار...';
+
+    const targetUrl = 'https://www.tgju.org/';
+    const proxies = [
+      'https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl),
+      'https://corsproxy.io/?' + encodeURIComponent(targetUrl)
+    ];
+
+    for (const proxyUrl of proxies) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 9000);
+        const res = await fetch(proxyUrl, { signal: controller.signal, cache: 'no-store' });
+        clearTimeout(timer);
+        if (!res.ok) continue;
+
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+
+        // استخراج نرخ از ردیف‌های استاندارد TGJU (اعداد در TGJU به ریال هستند و تقسیم بر ۱۰ به تومان تبدیل می‌شوند)
+        let goldRial = 0;
+        let usdRial = 0;
+
+        const goldRow = doc.querySelector('[data-market-row="geram18"] .nf, [data-market-nameslug="geram18"] .nf');
+        if (goldRow) goldRial = parseTgjuNumber(goldRow.textContent);
+
+        const usdRow = doc.querySelector('[data-market-row="price_dollar_rl"] .nf, [data-market-nameslug="price_dollar_rl"] .nf');
+        if (usdRow) usdRial = parseTgjuNumber(usdRow.textContent);
+
+        // روش پشتیبان با جستجوی الگو در متن HTML صفحه TGJU
+        if (!goldRial) {
+          const mGold = html.match(/geram18[\s\S]{0,400}?class="nf"[^>]*>([\d,۰-۹]+)</i);
+          if (mGold) goldRial = parseTgjuNumber(mGold[1]);
+        }
+        if (!usdRial) {
+          const mUsd = html.match(/price_dollar_rl[\s\S]{0,400}?class="nf"[^>]*>([\d,۰-۹]+)</i);
+          if (mUsd) usdRial = parseTgjuNumber(mUsd[1]);
+        }
+
+        const goldToman = goldRial > 1000000 ? Math.round(goldRial / 10) : 0;
+        const usdToman = usdRial > 100000 ? Math.round(usdRial / 10) : 0;
+
+        if (goldToman > 0 || usdToman > 0) {
+          if (goldToman > 0) state.rates.gold = goldToman;
+          if (usdToman > 0) state.rates.usd = usdToman;
+          state.rates.updatedAt = getShamsiParts().str + ' (TGJU)';
+          saveState();
+          msgEl.innerText = `✅ نرخ‌ها از TGJU دریافت و به تومان تبدیل شد (طلا: ${formatNum(state.rates.gold)} ت | دلار: ${formatNum(state.rates.usd)} ت).`;
+          return;
+        }
+      } catch (e) {
+        // ادامه به پروکسی بعدی
+      }
+    }
+
+    msgEl.innerText = '⚠️ دریافت خودکار از TGJU به دلیل محدودیت اینترنت یا مسدودسازی سرور واسط انجام نشد؛ روی دکمه «باز کردن TGJU» بزنید و عدد را دستی وارد کنید.';
   }
 
   function toggleDebtFields() {
@@ -441,16 +569,16 @@
     if (!title) return alert('لطفاً عنوان بدهی را بنویسید.');
     const owner = document.getElementById('d-owner').value;
     const type = document.getElementById('d-type').value;
-    const priority = parseInt(document.getElementById('d-priority').value);
+    const priority = parseInt(document.getElementById('d-priority').value, 10);
 
     const debt = {
       id: Date.now(),
       title, owner, type, priority,
       amount: parseFloat(document.getElementById('d-amount').value) || 0,
       installment: parseFloat(document.getElementById('d-installment').value) || 0,
-      monthsLeft: parseInt(document.getElementById('d-months').value) || 0,
-      dueDay: parseInt(document.getElementById('d-due-day').value) || 1,
-      overdue: parseInt(document.getElementById('d-overdue').value) || 0,
+      monthsLeft: parseInt(document.getElementById('d-months').value, 10) || 0,
+      dueDay: parseInt(document.getElementById('d-due-day').value, 10) || 1,
+      overdue: parseInt(document.getElementById('d-overdue').value, 10) || 0,
       promiseDate: document.getElementById('d-promise-date').value.trim(),
       note: document.getElementById('d-note').value.trim()
     };
@@ -460,7 +588,34 @@
     document.getElementById('d-title').value = '';
     document.getElementById('d-amount').value = '';
     document.getElementById('d-installment').value = '';
+    document.getElementById('d-months').value = '';
+    document.getElementById('d-promise-date').value = '';
+    document.getElementById('d-note').value = '';
     alert('بدهی با موفقیت ثبت شد.');
+  }
+
+  function startEditDebt(id) {
+    editingDebtId = (editingDebtId === id) ? null : id;
+    renderAll();
+  }
+
+  function saveEditedDebt(id) {
+    const d = state.debts.find(x => x.id === id);
+    if (!d) return;
+    d.title = document.getElementById(`edit-title-${id}`).value.trim() || d.title;
+    d.priority = parseInt(document.getElementById(`edit-prio-${id}`).value, 10);
+    if (d.type === 'BANK') {
+      d.installment = parseFloat(document.getElementById(`edit-inst-${id}`).value) || 0;
+      d.monthsLeft = parseInt(document.getElementById(`edit-months-${id}`).value, 10) || 0;
+      d.dueDay = parseInt(document.getElementById(`edit-due-${id}`).value, 10) || 1;
+      d.overdue = parseInt(document.getElementById(`edit-overdue-${id}`).value, 10) || 0;
+    } else {
+      d.amount = parseFloat(document.getElementById(`edit-amt-${id}`).value) || 0;
+      d.promiseDate = document.getElementById(`edit-promise-${id}`).value.trim();
+    }
+    editingDebtId = null;
+    saveState();
+    alert('تغییرات بدهی ذخیره شد.');
   }
 
   function payInstallment(id) {
@@ -489,17 +644,30 @@
 
   function addAccount() {
     const name = document.getElementById('acc-name').value.trim();
-    const bal = parseFloat(document.getElementById('acc-bal').value) || 0;
+    const bal = parseFloat(document.getElementById('acc-bal').value);
     if (!name) return alert('نام حساب را وارد کنید.');
+    const safeBal = isNaN(bal) ? 0 : bal;
     const existing = state.accounts.find(a => a.name === name);
     if (existing) {
-      existing.balance = bal;
+      existing.balance = safeBal;
     } else {
-      state.accounts.push({ id: Date.now(), name, balance: bal });
+      state.accounts.push({ id: Date.now(), name, balance: safeBal });
     }
     saveState();
     document.getElementById('acc-name').value = '';
     document.getElementById('acc-bal').value = '';
+    alert('حساب ذخیره شد.');
+  }
+
+  function quickAdjustBalance(id) {
+    const acc = state.accounts.find(a => a.id === id);
+    if (!acc) return;
+    const inputVal = prompt(`موجودی جدید برای حساب "${acc.name}" را وارد کنید (تومان):`, acc.balance);
+    if (inputVal === null) return;
+    const newBal = parseFloat(inputVal);
+    if (isNaN(newBal)) return alert('عدد معتبر وارد کنید.');
+    acc.balance = newBal;
+    saveState();
   }
 
   function deleteAccount(id) {
@@ -510,16 +678,24 @@
 
   function addTransaction() {
     const type = document.getElementById('t-type').value;
-    const accId = parseInt(document.getElementById('t-account').value);
+    const accSelect = document.getElementById('t-account');
+    const accId = parseInt(accSelect.value, 10);
     const amount = parseFloat(document.getElementById('t-amount').value);
     const category = document.getElementById('t-category').value;
     const desc = document.getElementById('t-desc').value.trim();
-    if (!amount || amount <= 0) return alert('مبلغ معتبر وارد کنید.');
 
-    const acc = state.accounts.find(a => a.id === accId);
-    if (acc) {
-      if (type === 'EXPENSE') acc.balance -= amount;
-      else acc.balance += amount;
+    if (!state.accounts.length) {
+      return alert('ابتدا در تب «حساب‌ها» یک حساب تعریف کنید.');
+    }
+    if (isNaN(amount) || amount <= 0) {
+      return alert('مبلغ معتبر وارد کنید.');
+    }
+
+    const acc = state.accounts.find(a => a.id === accId) || state.accounts[0];
+    if (type === 'EXPENSE') {
+      acc.balance = Number(acc.balance || 0) - amount;
+    } else {
+      acc.balance = Number(acc.balance || 0) + amount;
     }
 
     const finalDesc = type === 'EXPENSE'
@@ -529,85 +705,99 @@
     state.transactions.unshift({
       id: Date.now(),
       date: getShamsiParts().str,
-      type, amount,
+      type,
+      amount,
       category: type === 'EXPENSE' ? category : 'درآمد',
       desc: finalDesc,
-      accountId: accId,
-      accountName: acc ? acc.name : ''
+      accountId: acc.id,
+      accountName: acc.name
     });
+
     saveState();
     document.getElementById('t-amount').value = '';
     document.getElementById('t-desc').value = '';
-    alert('تراکنش ثبت شد و موجودی حساب به‌روز گردید.');
+    alert(`${type === 'EXPENSE' ? 'هزینه کسر شد' : 'درآمد اضافه شد'}. موجودی فعلی ${acc.name}: ${formatNum(acc.balance)} تومان`);
   }
 
   function deleteTransaction(id) {
     const tx = state.transactions.find(t => t.id === id);
     if (!tx) return;
-    if (!confirm('این تراکنش حذف و مبلغ آن به حساب برگردانده شود؟')) return;
+    if (!confirm('این تراکنش حذف و اثر آن از حساب برگشت داده شود؟')) return;
     const acc = state.accounts.find(a => a.id === tx.accountId);
     if (acc) {
-      if (tx.type === 'EXPENSE') acc.balance += tx.amount;
-      else acc.balance -= tx.amount;
+      if (tx.type === 'EXPENSE') acc.balance = Number(acc.balance || 0) + Number(tx.amount || 0);
+      else acc.balance = Number(acc.balance || 0) - Number(tx.amount || 0);
     }
     state.transactions = state.transactions.filter(t => t.id !== id);
     saveState();
   }
 
   function getDebtTomanValue(d) {
-    if (d.type === 'BANK') return d.installment * d.monthsLeft;
-    if (d.type === 'GOLD') return d.amount * state.rates.gold;
-    if (d.type === 'USD') return d.amount * state.rates.usd;
-    return d.amount;
+    if (d.type === 'BANK') return (Number(d.installment) || 0) * (Number(d.monthsLeft) || 0);
+    if (d.type === 'GOLD') return (Number(d.amount) || 0) * (Number(state.rates.gold) || 0);
+    if (d.type === 'USD') return (Number(d.amount) || 0) * (Number(state.rates.usd) || 0);
+    return Number(d.amount) || 0;
   }
 
   function renderAll() {
     const today = getShamsiParts();
     const tomorrow = getShamsiParts(new Date(Date.now() + 86400000));
     document.getElementById('today-shamsi').innerText = today.str;
-    document.getElementById('rate-gold').value = state.rates.gold;
-    document.getElementById('rate-usd').value = state.rates.usd;
+    document.getElementById('rate-gold').value = state.rates.gold || '';
+    document.getElementById('rate-usd').value = state.rates.usd || '';
+    document.getElementById('rate-status-msg').innerText = state.rates.updatedAt
+      ? `آخرین ثبت نرخ: ${state.rates.updatedAt}`
+      : 'روی «دریافت از TGJU» بزنید یا نرخ روز را از سایت TGJU وارد کنید.';
 
     let alertsHtml = '';
     state.debts.forEach(d => {
-      if (d.type === 'BANK' && d.monthsLeft > 0) {
-        if (d.dueDay === today.d) {
-          alertsHtml += `<div class="alert-box">🚨 <b>سررسید امروز:</b> قسط «${d.title}» (به نام ${d.owner}) به مبلغ ${formatNum(d.installment)} تومان امروز سررسید است!</div>`;
-        } else if (d.dueDay === tomorrow.d) {
-          alertsHtml += `<div class="alert-box">⏰ <b>یادآوری فردا:</b> فردا سررسید قسط «${d.title}» (به نام ${d.owner}) به مبلغ ${formatNum(d.installment)} تومان است.</div>`;
-        }
+      const isActive = d.type === 'BANK' ? d.monthsLeft > 0 : d.amount > 0;
+      if (!isActive) return;
+
+      if (Number(d.priority) === 0) {
+        alertsHtml += `<div class="alert-box">🛑 <b>هشدار حساس و آبرویی:</b> بدهی «${d.title}» (به نام ${d.owner}) در سطح حساس/آبرویی قرار دارد و باید در اولویت نخست بررسی شود.</div>`;
       }
-      if (d.type !== 'BANK' && d.amount > 0 && d.promiseDate) {
+
+      if (d.type === 'BANK') {
+        if (d.overdue > 0) {
+          alertsHtml += `<div class="alert-box">⚠️ <b>معوقه بانکی:</b> وام «${d.title}» دارای <b>${d.overdue} قسط معوقه</b> (معادل ${formatNum(d.overdue * d.installment)} تومان) است.</div>`;
+        }
+        if (Number(d.dueDay) === today.d) {
+          alertsHtml += `<div class="alert-box">🚨 <b>سررسید امروز:</b> قسط «${d.title}» (به نام ${d.owner}) به مبلغ ${formatNum(d.installment)} تومان امروز سررسید است!</div>`;
+        } else if (Number(d.dueDay) === tomorrow.d) {
+          alertsHtml += `<div class="warn-alert-box">⏰ <b>یادآوری فردا:</b> فردا سررسید قسط «${d.title}» (به نام ${d.owner}) به مبلغ ${formatNum(d.installment)} تومان است.</div>`;
+        }
+      } else if (d.promiseDate) {
         if (d.promiseDate === today.str) {
           alertsHtml += `<div class="alert-box">🚨 <b>قول سررسید امروز:</b> امروز موعد قول پرداخت «${d.title}» است!</div>`;
         } else if (d.promiseDate === tomorrow.str) {
-          alertsHtml += `<div class="alert-box">⏰ <b>قول سررسید فردا:</b> فردا موعد قول پرداخت «${d.title}» است.</div>`;
+          alertsHtml += `<div class="warn-alert-box">⏰ <b>قول سررسید فردا:</b> فردا موعد قول پرداخت «${d.title}» است.</div>`;
         }
       }
     });
     document.getElementById('alerts-area').innerHTML = alertsHtml;
 
     const goldDebts = state.debts.filter(d => d.type === 'GOLD' && d.amount > 0);
-    const totalGoldGrams = goldDebts.reduce((s, x) => s + x.amount, 0);
+    const totalGoldGrams = goldDebts.reduce((s, x) => s + Number(x.amount || 0), 0);
     const smartBox = document.getElementById('smart-gold-advice');
     if (totalGoldGrams > 0 && state.rates.gold > 0) {
       const sampleBudget = 1000000;
       const buyableGrams = (sampleBudget / state.rates.gold).toFixed(3);
-      smartBox.innerHTML = `💡 <b>مشاور هوشمند طلا:</b> شما مجموعاً <b>${totalGoldGrams} گرم</b> بدهی طلا دارید. اگر امروز فقط <b>۱,۰۰۰,۰۰۰ تومان</b> از درآمد مسافرکشی را در پلتفرم طلای آنلاین تبدیل کنید، معادل <b>${buyableGrams} گرم طلا</b> ذخیره می‌کنید تا در برابر نوسان قیمت ایمن بمانید.`;
+      smartBox.innerHTML = `💡 <b>مشاور هوشمند طلا:</b> مجموع بدهی طلای شما <b>${totalGoldGrams} گرم</b> است. تبدیل پله‌ای مبالغی مثل <b>۱,۰۰۰,۰۰۰ تومان</b> (معادل حدود <b>${buyableGrams} گرم</b>) به کاهش ریسک نوسان نرخ کمک می‌کند.`;
     } else {
-      smartBox.innerHTML = `💡 نرخ روز طلا و دلار را وارد کنید تا ارزش تومانی بدهی‌ها و پیشنهاد خرید پله‌ای محاسبه شود.`;
+      smartBox.innerHTML = `💡 با دریافت یا ثبت نرخ طلا و دلار از TGJU، ارزش تومانی بدهی‌های ارزی/طلایی و پیشنهاد پله‌ای محاسبه می‌شود.`;
     }
 
-    const sumAccounts = state.accounts.reduce((s, a) => s + a.balance, 0);
+    const sumAccounts = state.accounts.reduce((s, a) => s + Number(a.balance || 0), 0);
     const bankDebts = state.debts.filter(d => d.type === 'BANK' && d.monthsLeft > 0);
-    const sumMonthlyLoans = bankDebts.reduce((s, d) => s + d.installment, 0);
-    const sumTotalLoans = bankDebts.reduce((s, d) => s + (d.installment * d.monthsLeft), 0);
+    const sumMonthlyLoans = bankDebts.reduce((s, d) => s + Number(d.installment || 0), 0);
+    const sumTotalLoans = bankDebts.reduce((s, d) => s + (Number(d.installment || 0) * Number(d.monthsLeft || 0)), 0);
     const personalDebts = state.debts.filter(d => d.type !== 'BANK' && d.amount > 0);
     const sumPersonalDebts = personalDebts.reduce((s, d) => s + getDebtTomanValue(d), 0);
 
     const thisMonthPrefix = `${today.y}/${String(today.m).padStart(2,'0')}`;
-    const monthExpenses = state.transactions.filter(t => t.type === 'EXPENSE' && t.date.startsWith(thisMonthPrefix)).reduce((s, t) => s + t.amount, 0);
-    const monthTaxi = state.transactions.filter(t => t.type === 'INCOME_TAXI' && t.date.startsWith(thisMonthPrefix)).reduce((s, t) => s + t.amount, 0);
+    const monthExpenses = state.transactions.filter(t => t.type === 'EXPENSE' && t.date.startsWith(thisMonthPrefix)).reduce((s, t) => s + Number(t.amount || 0), 0);
+    const monthTaxi = state.transactions.filter(t => t.type === 'INCOME_TAXI' && t.date.startsWith(thisMonthPrefix)).reduce((s, t) => s + Number(t.amount || 0), 0);
 
     document.getElementById('sum-accounts').innerText = formatNum(sumAccounts) + ' تومان';
     document.getElementById('sum-monthly-loans').innerText = formatNum(sumMonthlyLoans) + ' تومان';
@@ -615,59 +805,108 @@
     document.getElementById('sum-month-expense').innerText = formatNum(monthExpenses) + ' تومان';
     document.getElementById('tx-month-total').innerText = `خرج این ماه: ${formatNum(monthExpenses)} ت`;
 
-    const sortedDebts = [...state.debts].filter(d => (d.type === 'BANK' ? d.monthsLeft > 0 : d.amount > 0))
-      .sort((a, b) => a.priority - b.priority || a.dueDay - b.dueDay);
+    const sortedDebts = [...state.debts]
+      .filter(d => (d.type === 'BANK' ? d.monthsLeft > 0 : d.amount > 0))
+      .sort((a, b) => (Number(a.priority) - Number(b.priority)) || ((Number(b.overdue) || 0) - (Number(a.overdue) || 0)) || ((Number(a.dueDay) || 99) - (Number(b.dueDay) || 99)));
 
-    const renderDebtCard = (d) => {
+    const renderDebtCard = (d, allowEdit = false) => {
       const tomanTotal = getDebtTomanValue(d);
       const subInfo = d.type === 'BANK'
         ? `قسط: ${formatNum(d.installment)} ت | ${d.monthsLeft} قسط مانده | روز ${d.dueDay}ام ماه ${d.overdue > 0 ? `| <b style="color:red">${d.overdue} معوقه</b>` : ''}`
-        : `مقدار مانده: ${d.amount} ${d.type === 'GOLD' ? 'گرم' : d.type === 'USD' ? 'دلار' : 'تومان'} (معادل ${formatNum(tomanTotal)} ت) ${d.promiseDate ? `| سررسید قول: <b>${d.promiseDate}</b>` : ''}`;
+        : `مانده: ${d.amount} ${d.type === 'GOLD' ? 'گرم' : d.type === 'USD' ? 'دلار' : 'تومان'} (معادل ${formatNum(tomanTotal)} ت) ${d.promiseDate ? `| قول سررسید: <b>${d.promiseDate}</b>` : ''}`;
+
+      const isEditing = allowEdit && editingDebtId === d.id;
+      const editHtml = isEditing ? `
+        <div class="edit-box">
+          <label>عنوان</label>
+          <input type="text" id="edit-title-${d.id}" value="${d.title}">
+          <label>سطح اولویت</label>
+          <select id="edit-prio-${d.id}">
+            <option value="0" ${Number(d.priority)===0?'selected':''}>۰ - حساس و آبرویی</option>
+            <option value="1" ${Number(d.priority)===1?'selected':''}>۱ - اولویت ۱</option>
+            <option value="2" ${Number(d.priority)===2?'selected':''}>۲ - اولویت ۲</option>
+            <option value="3" ${Number(d.priority)===3?'selected':''}>۳ - اولویت ۳</option>
+          </select>
+          ${d.type === 'BANK' ? `
+            <div class="grid-2">
+              <div><label>قسط ماهانه</label><input type="number" id="edit-inst-${d.id}" value="${d.installment}"></div>
+              <div><label>اقساط مانده</label><input type="number" id="edit-months-${d.id}" value="${d.monthsLeft}"></div>
+              <div><label>روز سررسید</label><input type="number" id="edit-due-${d.id}" value="${d.dueDay}"></div>
+              <div><label>تعداد معوقه</label><input type="number" id="edit-overdue-${d.id}" value="${d.overdue || 0}"></div>
+            </div>
+          ` : `
+            <div class="grid-2">
+              <div><label>مقدار باقیمانده</label><input type="number" step="any" id="edit-amt-${d.id}" value="${d.amount}"></div>
+              <div><label>تاریخ قول سررسید</label><input type="text" id="edit-promise-${d.id}" value="${d.promiseDate || ''}"></div>
+            </div>
+          `}
+          <button class="btn-success btn-sm" onclick="saveEditedDebt(${d.id})">💾 ذخیره تغییرات</button>
+          <button class="btn-secondary" onclick="startEditDebt(${d.id})">انصراف</button>
+        </div>
+      ` : '';
+
       return `
-        <div class="debt-item prio-${d.priority}">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="debt-item ${getPriorityClass(d.priority)}">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
             <strong>${d.title}</strong>
             <div>
               <span class="tag">به نام: ${d.owner}</span>
-              <span class="tag">اولویت ${d.priority}</span>
+              <span class="${getPriorityTagClass(d.priority)}">${getPriorityLabel(d.priority)}</span>
             </div>
           </div>
           <div style="font-size:12px; color:#475569; margin:6px 0;">${subInfo}</div>
           ${d.note ? `<div style="font-size:11px; color:#64748b; margin-bottom:6px;">📝 ${d.note}</div>` : ''}
-          <div style="display:flex; gap:6px;">
-            <button class="btn-success btn-sm" onclick="payInstallment(${d.id})">✅ ثبت پرداخت قسط / بخشی از بدهی</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-success btn-sm" onclick="payInstallment(${d.id})">✅ ثبت پرداخت</button>
+            ${allowEdit ? `<button class="btn-secondary" onclick="startEditDebt(${d.id})">✏️ ویرایش</button>` : ''}
             <button class="btn-danger" onclick="deleteDebt(${d.id})">حذف</button>
           </div>
+          ${editHtml}
         </div>`;
     };
 
-    document.getElementById('priority-list').innerHTML = sortedDebts.length ? sortedDebts.map(renderDebtCard).join('') : '<p style="font-size:12px;color:#64748b;">هنوز وام یا بدهی فعال ثبت نشده است.</p>';
-    document.getElementById('all-debts-list').innerHTML = state.debts.length ? state.debts.map(renderDebtCard).join('') : '<p style="font-size:12px;color:#64748b;">لیست خالی است.</p>';
+    document.getElementById('priority-list').innerHTML = sortedDebts.length
+      ? sortedDebts.map(d => renderDebtCard(d, false)).join('')
+      : '<p style="font-size:12px;color:#64748b;">هنوز وام یا بدهی فعال ثبت نشده است.</p>';
 
-    document.getElementById('accounts-list').innerHTML = state.accounts.map(a =>
-      `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
-        <span>${a.name}</span>
-        <div>
-          <b style="margin-left:8px;">${formatNum(a.balance)} تومان</b>
-          <button class="btn-danger" onclick="deleteAccount(${a.id})">حذف</button>
-        </div>
-      </div>`
-    ).join('');
-    document.getElementById('t-account').innerHTML = state.accounts.map(a => `<option value="${a.id}">${a.name} (${formatNum(a.balance)} ت)</option>`).join('');
+    document.getElementById('all-debts-list').innerHTML = state.debts.length
+      ? state.debts.map(d => renderDebtCard(d, true)).join('')
+      : '<p style="font-size:12px;color:#64748b;">لیست خالی است.</p>';
 
-    document.getElementById('tx-list').innerHTML = state.transactions.length ? state.transactions.slice(0, 50).map(t => {
-      const isExp = t.type === 'EXPENSE';
-      return `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9; font-size:12px;">
-        <div><b>${t.desc}</b><br><span style="color:#64748b">${t.date} | حساب: ${t.accountName}</span></div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="color:${isExp ? 'var(--danger)' : 'var(--success)'}; font-weight:bold;">${isExp ? '-' : '+'}${formatNum(t.amount)}</span>
-          <button class="btn-danger" onclick="deleteTransaction(${t.id})">حذف</button>
-        </div>
-      </div>`;
-    }).join('') : '<p style="font-size:12px;color:#64748b;">هنوز هزینه یا درآمدی ثبت نشده است.</p>';
+    const prevSelectedAcc = document.getElementById('t-account').value;
+    document.getElementById('accounts-list').innerHTML = state.accounts.length
+      ? state.accounts.map(a =>
+        `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
+          <span>${a.name}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <b style="color:${Number(a.balance) < 0 ? 'var(--danger)' : 'var(--success)'}">${formatNum(a.balance)} تومان</b>
+            <button class="btn-secondary" onclick="quickAdjustBalance(${a.id})">اصلاح مانده</button>
+            <button class="btn-danger" onclick="deleteAccount(${a.id})">حذف</button>
+          </div>
+        </div>`
+      ).join('')
+      : '<p style="font-size:12px;color:#64748b;">هنوز حسابی ثبت نشده است.</p>';
 
-    const totalPaid = state.paidHistory.reduce((s, p) => s + p.amount, 0);
-    const totalOverdue = bankDebts.reduce((s, d) => s + (d.overdue * d.installment), 0);
+    document.getElementById('t-account').innerHTML = state.accounts
+      .map(a => `<option value="${a.id}">${a.name} (مانده: ${formatNum(a.balance)} ت)</option>`)
+      .join('');
+    if (prevSelectedAcc) document.getElementById('t-account').value = prevSelectedAcc;
+
+    document.getElementById('tx-list').innerHTML = state.transactions.length
+      ? state.transactions.slice(0, 60).map(t => {
+        const isExp = t.type === 'EXPENSE';
+        return `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9; font-size:12px;">
+          <div><b>${t.desc}</b><br><span style="color:#64748b">${t.date} | حساب: ${t.accountName}</span></div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="color:${isExp ? 'var(--danger)' : 'var(--success)'}; font-weight:bold;">${isExp ? '-' : '+'}${formatNum(t.amount)}</span>
+            <button class="btn-danger" onclick="deleteTransaction(${t.id})">حذف</button>
+          </div>
+        </div>`;
+      }).join('')
+      : '<p style="font-size:12px;color:#64748b;">هنوز هزینه یا درآمدی ثبت نشده است.</p>';
+
+    const totalPaid = state.paidHistory.reduce((s, p) => s + Number(p.amount || 0), 0);
+    const totalOverdue = bankDebts.reduce((s, d) => s + ((Number(d.overdue) || 0) * (Number(d.installment) || 0)), 0);
 
     document.getElementById('report-summary').innerHTML = `
       • <b>مجموع کل باقیمانده وام‌های بانکی (تا پایان دوره):</b> ${formatNum(sumTotalLoans)} تومان<br>
@@ -681,7 +920,7 @@
     const catMap = {};
     state.transactions.filter(t => t.type === 'EXPENSE' && t.date.startsWith(thisMonthPrefix)).forEach(t => {
       const cat = t.category || 'سایر هزینه‌ها';
-      catMap[cat] = (catMap[cat] || 0) + t.amount;
+      catMap[cat] = (catMap[cat] || 0) + Number(t.amount || 0);
     });
     const catEntries = Object.entries(catMap);
     document.getElementById('expense-breakdown').innerHTML = catEntries.length

@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>مدیریت هوشمند اقساط و بدهی (نسخه ۶)</title>
+<title>مدیریت هوشمند اقساط و بدهی (نسخه ۷ - ریال)</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -125,12 +125,13 @@
 </div>
 
 <header>
-  <h1>💎 دستیار هوشمند مالی و اقساط</h1>
+  <h1>💎 دستیار هوشمند مالی و اقساط (ریال)</h1>
   <span class="badge-date" id="today-shamsi">...</span>
 </header>
 
 <div class="container">
 
+  <!-- تب خانه -->
   <div id="tab-dashboard" class="tab-content active">
     <div class="quick-actions">
       <button class="quick-btn-exp" onclick="goQuickExpense()">➖ ثبت هزینه</button>
@@ -141,20 +142,20 @@
 
     <div class="card">
       <div class="card-title">
-        <span>📈 نرخ لحظه‌ای طلا و دلار (مبنا: TGJU)</span>
+        <span>📈 نرخ لحظه‌ای طلا و دلار (مبنا: TGJU - به ریال)</span>
         <div style="display:flex; gap:5px;">
-          <button class="btn-secondary" onclick="syncTgjuRates()">🔄 دریافت از TGJU</button>
+          <button class="btn-secondary" onclick="syncTgjuRates()">🔄 بروزرسانی آنلاین نرخ و بدهی‌ها</button>
           <a href="https://www.tgju.org/" target="_blank" rel="noopener" class="btn-tgju">🌐 باز کردن TGJU</a>
         </div>
       </div>
       <div class="grid-2">
         <div>
-          <label id="lbl-rate-gold">هر گرم طلای ۱۸ عیار (تومان)</label>
-          <input type="number" id="rate-gold" placeholder="مثلا 4500000" onchange="saveRates()">
+          <label>هر گرم طلای ۱۸ عیار (ریال)</label>
+          <input type="number" id="rate-gold" placeholder="مثلا 45000000" onchange="saveRates()">
         </div>
         <div>
-          <label id="lbl-rate-usd">هر دلار آزاد (تومان)</label>
-          <input type="number" id="rate-usd" placeholder="مثلا 70000" onchange="saveRates()">
+          <label>هر دلار آزاد (ریال)</label>
+          <input type="number" id="rate-usd" placeholder="مثلا 700000" onchange="saveRates()">
         </div>
       </div>
       <div id="rate-status-msg" style="font-size:11px; color:#475569; margin-bottom:6px;"></div>
@@ -162,23 +163,23 @@
     </div>
 
     <div class="card">
-      <div class="card-title">📊 تصویر کلی وضعیت مالی شما</div>
+      <div class="card-title">📊 تصویر کلی وضعیت مالی شما (به ریال)</div>
       <div class="grid-2">
         <div class="stat-box">
           <div class="stat-label">موجودی واقعی کل حساب‌ها</div>
-          <div class="stat-val" style="color:var(--success)" id="sum-accounts">۰</div>
+          <div class="stat-val" style="color:var(--success)" id="sum-accounts">۰ ریال</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">اقساط ماهانه بانک‌ها</div>
-          <div class="stat-val" style="color:var(--danger)" id="sum-monthly-loans">۰</div>
+          <div class="stat-val" style="color:var(--danger)" id="sum-monthly-loans">۰ ریال</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">کل باقیمانده وام‌های بانکی</div>
-          <div class="stat-val" id="sum-total-loans">۰</div>
+          <div class="stat-val" id="sum-total-loans">۰ ریال</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">خرج زندگی این ماه</div>
-          <div class="stat-val" style="color:var(--danger)" id="sum-month-expense">۰</div>
+          <div class="stat-val" style="color:var(--danger)" id="sum-month-expense">۰ ریال</div>
         </div>
       </div>
     </div>
@@ -189,6 +190,7 @@
     </div>
   </div>
 
+  <!-- تب ثبت هزینه -->
   <div id="tab-expense" class="tab-content">
     <div class="card" style="border-top: 4px solid var(--danger);">
       <div class="card-title">💸 ثبت هزینه</div>
@@ -214,8 +216,8 @@
 
       <div class="grid-2">
         <div>
-          <label id="lbl-exp-amount">مبلغ هزینه (تومان)</label>
-          <input type="number" id="exp-amount" placeholder="مثلاً 350000">
+          <label>مبلغ هزینه (ریال)</label>
+          <input type="number" id="exp-amount" placeholder="مثلاً 3500000">
         </div>
         <div>
           <label>توضیح کوتاه (اختیاری)</label>
@@ -243,6 +245,7 @@
     </div>
   </div>
 
+  <!-- تب ثبت درآمد -->
   <div id="tab-income" class="tab-content">
     <div class="card" style="border-top: 4px solid var(--success);">
       <div class="card-title">💰 ثبت درآمد</div>
@@ -267,8 +270,8 @@
 
       <div class="grid-2">
         <div>
-          <label id="lbl-inc-amount">مبلغ درآمد (تومان)</label>
-          <input type="number" id="inc-amount" placeholder="مثلاً 1200000">
+          <label>مبلغ درآمد (ریال)</label>
+          <input type="number" id="inc-amount" placeholder="مثلاً 12000000">
         </div>
         <div>
           <label>توضیح کوتاه (اختیاری)</label>
@@ -296,11 +299,12 @@
     </div>
   </div>
 
+  <!-- تب پیشنهادات -->
   <div id="tab-suggestions" class="tab-content">
     <div class="card" style="border-top: 4px solid var(--accent);">
       <div class="card-title">🧠 پیشنهاد هوشمند اقساط (بر اساس پیش‌بینی و درآمد واقعی)</div>
       <p style="font-size:12px; color:var(--muted); margin-top:0;">
-        روز واریز حقوق، درآمدهای آینده مثل کارانه و میانگین روزانه مسافربری را وارد کنید تا برنامه با مقایسه درآمد واقعی، پیشنهاد دهد کدام قسط را الان بدهید و کدام را فعلاً ندهید.
+        روز واریز حقوق، درآمدهای آینده مثل کارانه و میانگین روزانه مسافربری را به ریال وارد کنید تا برنامه با مقایسه درآمد واقعی، پیشنهاد دهد کدام قسط را الان بدهید و کدام را فعلاً ندهید.
       </p>
 
       <div class="grid-3">
@@ -309,12 +313,12 @@
           <input type="number" min="1" max="31" id="fc-salary-day" placeholder="مثلاً 25">
         </div>
         <div>
-          <label id="lbl-fc-salary-amt">مبلغ پیش‌بینی حقوق (تومان)</label>
-          <input type="number" id="fc-salary-amt" placeholder="مثلاً 15000000">
+          <label>مبلغ پیش‌بینی حقوق (ریال)</label>
+          <input type="number" id="fc-salary-amt" placeholder="مثلاً 150000000">
         </div>
         <div>
-          <label id="lbl-fc-taxi-daily">میانگین درآمد روزانه مسافربری</label>
-          <input type="number" id="fc-taxi-daily" placeholder="مثلاً 800000">
+          <label>میانگین درآمد روزانه مسافربری (ریال)</label>
+          <input type="number" id="fc-taxi-daily" placeholder="مثلاً 8000000">
         </div>
       </div>
 
@@ -330,8 +334,8 @@
             <input type="number" min="1" id="up-days" placeholder="10">
           </div>
           <div>
-            <label id="lbl-up-amount">مبلغ پیش‌بینی‌شده (تومان)</label>
-            <input type="number" id="up-amount" placeholder="مثلاً 4000000">
+            <label>مبلغ پیش‌بینی‌شده (ریال)</label>
+            <input type="number" id="up-amount" placeholder="مثلاً 40000000">
           </div>
         </div>
         <button class="btn-secondary" onclick="addUpcomingIncome()">➕ ثبت درآمد آینده</button>
@@ -347,16 +351,17 @@
     <div class="card" style="border-top: 4px solid var(--warning);">
       <div class="card-title">🐷 قلک خرده‌پول برای تسویه تدریجی بدهی نقدی و طلای قرضی</div>
       <p style="font-size:12px; color:var(--muted); margin-top:0;">
-        به جای پرداخت یک‌باره که سنگین است، خرده‌پول‌ها را در قلک مخصوص هر بدهی نقدی یا طلای قرضی جمع کنید و مرحله‌به‌مرحله پس بدهید.
+        به جای پرداخت یک‌باره که سنگین است، خرده‌پول‌ها را به ریال در قلک مخصوص هر بدهی نقدی یا طلای قرضی جمع کنید و مرحله‌به‌مرحله پس بدهید.
       </p>
 
       <div id="piggy-targets-box"></div>
     </div>
   </div>
 
+  <!-- تب وام و قرض -->
   <div id="tab-debts" class="tab-content">
     <div class="card">
-      <div class="card-title">➕ ثبت وام بانکی یا قرض (طلا / دلار / نقدی)</div>
+      <div class="card-title">➕ ثبت وام بانکی یا قرض (طلا: گرم و سوت / دلار / نقدی: ریال)</div>
       <label>عنوان بدهی (مثلاً: وام مسکن ملی، قرض طلا از خواهر)</label>
       <input type="text" id="d-title" placeholder="عنوان را بنویسید...">
 
@@ -376,10 +381,10 @@
         <div>
           <label>نوع بدهی و واحد</label>
           <select id="d-type" onchange="toggleDebtFields()">
-            <option value="BANK">وام بانکی (تومان)</option>
-            <option value="GOLD">قرض طلا (گرم)</option>
+            <option value="BANK">وام بانکی (ریال)</option>
+            <option value="GOLD">قرض طلا (گرم و سوت)</option>
             <option value="USD">قرض دلار (دلار)</option>
-            <option value="CASH">قرض نقدی (تومان)</option>
+            <option value="CASH">قرض نقدی (ریال)</option>
           </select>
         </div>
       </div>
@@ -394,16 +399,32 @@
             <option value="3">۳ - اولویت ۳ (عادی / توافقی یا بلندمدت)</option>
           </select>
         </div>
-        <div id="field-amount">
+
+        <!-- فیلد ویژه طلا: گرم و سوت جداگانه -->
+        <div id="gold-only-fields" style="display:none;">
+          <div class="grid-2" style="margin-bottom:0;">
+            <div>
+              <label>مقدار گرم طلا</label>
+              <input type="number" min="0" step="1" id="d-gold-gram" placeholder="مثلاً 5">
+            </div>
+            <div>
+              <label>مقدار سوت (هر ۱۰۰۰ سوت = ۱ گرم)</label>
+              <input type="number" min="0" max="999" step="1" id="d-gold-soot" placeholder="مثلاً 250">
+            </div>
+          </div>
+        </div>
+
+        <!-- فیلد دلار یا نقدی ریالی -->
+        <div id="field-amount" style="display:none;">
           <label id="lbl-amount">مقدار بدهی</label>
-          <input type="number" step="any" id="d-amount" placeholder="مثلاً گرم طلا یا دلار یا مبلغ">
+          <input type="number" step="any" id="d-amount" placeholder="مثلاً تعداد دلار یا مبلغ ریالی">
         </div>
       </div>
 
       <div id="bank-only-fields" class="grid-2">
         <div>
-          <label>مبلغ هر قسط ماهانه (تومان)</label>
-          <input type="number" id="d-installment" placeholder="مثلاً 8500000">
+          <label>مبلغ هر قسط ماهانه (ریال)</label>
+          <input type="number" id="d-installment" placeholder="مثلاً 85000000">
         </div>
         <div>
           <label>تعداد اقساط باقیمانده (ماه)</label>
@@ -423,47 +444,43 @@
         <label>تاریخ دقیق قول سررسید (شمسی - مثال: 1405/10/20)</label>
         <input type="text" id="d-promise-date" placeholder="1405/10/20">
         <label>یادداشت توافق</label>
-        <input type="text" id="d-note" placeholder="مثلاً: قول دادم ۵ گرم را تا پایان دی بدهم">
+        <input type="text" id="d-note" placeholder="مثلاً: قول دادم ۵ گرم و ۲۵۰ سوت را تا پایان دی بدهم">
       </div>
 
       <button class="btn-primary" onclick="addDebt()">ثبت در لیست بدهی‌ها</button>
     </div>
 
     <div class="card">
-      <div class="card-title">📋 لیست کامل وام‌ها و بدهی‌های ثبت‌شده (قابل ویرایش و پرداخت)</div>
+      <div class="card-title">
+        <span>📋 لیست کامل وام‌ها و بدهی‌های ثبت‌شده</span>
+        <button class="btn-secondary" onclick="syncTgjuRates()">🔄 بروزرسانی نرخ و معادل ریالی</button>
+      </div>
       <div id="all-debts-list"></div>
     </div>
   </div>
 
+  <!-- تب حساب‌ها -->
   <div id="tab-accounts" class="tab-content">
     <div class="card">
-      <div class="card-title">🏦 تعریف یا اصلاح مانده حساب</div>
+      <div class="card-title">🏦 تعریف یا اصلاح مانده حساب (به ریال)</div>
       <div class="grid-2">
         <input type="text" id="acc-name" placeholder="نام حساب (مثلاً کارت سپه)">
-        <input type="number" id="acc-bal" placeholder="موجودی فعلی (تومان)">
+        <input type="number" id="acc-bal" placeholder="موجودی فعلی (ریال)">
       </div>
       <button class="btn-primary" onclick="addAccount()">افزودن / تنظیم مانده حساب</button>
       <div id="accounts-list" style="margin-top:12px;"></div>
     </div>
   </div>
 
+  <!-- تب گزارش و تنظیمات -->
   <div id="tab-reports" class="tab-content">
     <div class="card">
-      <div class="card-title">⚙️ تنظیمات واحد پول نمایش (ریال / تومان)</div>
-      <label>واحد نمایش مبالغ در کل برنامه (ذخیره پایه در حافظه: تومان)</label>
-      <select id="currency-unit" onchange="changeCurrencyUnit()">
-        <option value="TOMAN">تومان</option>
-        <option value="RIAL">ریال (نمایش ضرب در ۱۰)</option>
-      </select>
-    </div>
-
-    <div class="card">
-      <div class="card-title">📑 گزارش جامع وضعیت مالی</div>
+      <div class="card-title">📑 گزارش جامع وضعیت مالی (بر مبنای ریال)</div>
       <div id="report-summary" style="font-size:13px; line-height:1.9;"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">📊 تفکیک هزینه‌های زندگی این ماه</div>
+      <div class="card-title">📊 تفکیک هزینه‌های زندگی این ماه (به ریال)</div>
       <div id="expense-breakdown" style="font-size:13px; line-height:1.9;"></div>
     </div>
 
@@ -510,10 +527,10 @@
   const DEFAULT_EXP_CATS = ['خرج خونه', 'ماشین', 'پزشکی', 'خوراک و خرید روزانه', 'قبوض و شارژ', 'پوشاک و لوازم', 'سایر هزینه‌ها'];
   const DEFAULT_INC_TYPES = ['مسافربری', 'حقوق', 'عیدی', 'پاداش', 'کارانه', 'سایر درآمدها'];
 
-  let state = JSON.parse(localStorage.getItem('finance_app_v1')) || {
+  // کل ذخیره و نمایش در نسخه ۷ یکپارچه بر پایه «ریال» است (بدون هیچ ضرب یا تقسیم اضافی)
+  let state = JSON.parse(localStorage.getItem('finance_app_rial_v7')) || {
     pin: '1234',
-    currencyUnit: 'TOMAN',
-    rates: { gold: 4500000, usd: 70000, updatedAt: '' },
+    rates: { gold: 45000000, usd: 700000, updatedAt: '' },
     accounts: [
       { id: 1, name: 'کارت سپه', balance: 0 },
       { id: 2, name: 'بانک رسالت', balance: 0 },
@@ -533,8 +550,7 @@
     paidHistory: []
   };
 
-  if (!state.currencyUnit) state.currencyUnit = 'TOMAN';
-  if (!state.rates) state.rates = { gold: 4500000, usd: 70000, updatedAt: '' };
+  if (!state.rates) state.rates = { gold: 45000000, usd: 700000, updatedAt: '' };
   if (!state.accounts) state.accounts = [];
   if (!Array.isArray(state.expenseCategories) || !state.expenseCategories.length) state.expenseCategories = [...DEFAULT_EXP_CATS];
   if (!Array.isArray(state.incomeTypes) || !state.incomeTypes.length) state.incomeTypes = [...DEFAULT_INC_TYPES];
@@ -548,27 +564,26 @@
   let editingDebtId = null;
 
   function saveState() {
-    localStorage.setItem('finance_app_v1', JSON.stringify(state));
+    localStorage.setItem('finance_app_rial_v7', JSON.stringify(state));
     renderAll();
   }
 
-  function getUnitLabel() {
-    return state.currencyUnit === 'RIAL' ? 'ریال' : 'تومان';
-  }
-
-  function formatMoney(tomanAmount) {
-    const base = Number(tomanAmount) || 0;
-    const val = state.currencyUnit === 'RIAL' ? Math.round(base * 10) : Math.round(base);
-    return `${val.toLocaleString('fa-IR')} ${getUnitLabel()}`;
+  function formatRial(rialAmount) {
+    const val = Math.round(Number(rialAmount) || 0);
+    return `${val.toLocaleString('fa-IR')} ریال`;
   }
 
   function formatNum(n) {
     return Math.round(Number(n) || 0).toLocaleString('fa-IR');
   }
 
-  function changeCurrencyUnit() {
-    state.currencyUnit = document.getElementById('currency-unit').value;
-    saveState();
+  function formatGoldWeight(gramsDecimal) {
+    const totalSoot = Math.round((Number(gramsDecimal) || 0) * 1000);
+    const g = Math.floor(totalSoot / 1000);
+    const s = totalSoot % 1000;
+    if (g > 0 && s > 0) return `${g.toLocaleString('fa-IR')} گرم و ${s.toLocaleString('fa-IR')} سوت`;
+    if (g > 0) return `${g.toLocaleString('fa-IR')} گرم`;
+    return `${s.toLocaleString('fa-IR')} سوت`;
   }
 
   function getPriorityLabel(p) {
@@ -634,10 +649,26 @@
     setTimeout(() => document.getElementById('inc-amount').focus(), 100);
   }
 
+  // بروزرسانی و ذخیره نرخ‌ها (مستقیم به ریال) + بروزرسانی ارزش ریالی ذخیره شده در بدهی‌های طلا و دلار
+  function refreshDebtRialSnapshots() {
+    state.debts.forEach(d => {
+      if (d.type === 'GOLD') {
+        d.rialValue = Math.round((Number(d.amount) || 0) * (Number(state.rates.gold) || 0));
+        d.rateSnapshot = Number(state.rates.gold) || 0;
+        d.rateUpdatedAt = state.rates.updatedAt || getShamsiParts().str;
+      } else if (d.type === 'USD') {
+        d.rialValue = Math.round((Number(d.amount) || 0) * (Number(state.rates.usd) || 0));
+        d.rateSnapshot = Number(state.rates.usd) || 0;
+        d.rateUpdatedAt = state.rates.updatedAt || getShamsiParts().str;
+      }
+    });
+  }
+
   function saveRates() {
     state.rates.gold = parseFloat(document.getElementById('rate-gold').value) || 0;
     state.rates.usd = parseFloat(document.getElementById('rate-usd').value) || 0;
     state.rates.updatedAt = getShamsiParts().str + ' (دستی)';
+    refreshDebtRialSnapshots();
     saveState();
   }
 
@@ -654,7 +685,7 @@
 
   async function syncTgjuRates() {
     const msgEl = document.getElementById('rate-status-msg');
-    msgEl.innerText = 'در حال اتصال به TGJU و خواندن نرخ طلای ۱۸ عیار و دلار...';
+    msgEl.innerText = 'در حال اتصال به TGJU و بروزرسانی نرخ ریالی طلای ۱۸ عیار، دلار و بدهی‌ها...';
 
     const targetUrl = 'https://www.tgju.org/';
     const proxies = [
@@ -673,6 +704,7 @@
         const html = await res.text();
         const doc = new DOMParser().parseFromString(html, 'text/html');
 
+        // TGJU اعداد را مستقیماً به ریال نمایش می‌دهد؛ بدون هیچ تبدیل به تومان استفاده می‌کنیم
         let goldRial = 0;
         let usdRial = 0;
 
@@ -691,21 +723,26 @@
           if (mUsd) usdRial = parseTgjuNumber(mUsd[1]);
         }
 
-        const goldToman = goldRial > 1000000 ? Math.round(goldRial / 10) : 0;
-        const usdToman = usdRial > 100000 ? Math.round(usdRial / 10) : 0;
-
-        if (goldToman > 0 || usdToman > 0) {
-          if (goldToman > 0) state.rates.gold = goldToman;
-          if (usdToman > 0) state.rates.usd = usdToman;
+        if (goldRial > 1000000 || usdRial > 100000) {
+          if (goldRial > 1000000) state.rates.gold = goldRial;
+          if (usdRial > 100000) state.rates.usd = usdRial;
           state.rates.updatedAt = getShamsiParts().str + ' (TGJU)';
+
+          // بروزرسانی خودکار تمام بدهی‌های طلا و دلار در ماژول بدهی‌ها
+          refreshDebtRialSnapshots();
           saveState();
-          msgEl.innerText = `✅ نرخ‌ها از TGJU دریافت و به تومان تبدیل شد (طلا: ${formatNum(state.rates.gold)} ت | دلار: ${formatNum(state.rates.usd)} ت).`;
+
+          const updatedCount = state.debts.filter(d => (d.type === 'GOLD' || d.type === 'USD') && Number(d.amount) > 0).length;
+          msgEl.innerText = `✅ نرخ‌های ریالی از TGJU دریافت شد (طلا: ${formatRial(state.rates.gold)} | دلار: ${formatRial(state.rates.usd)}) و ${updatedCount} بدهی طلا/دلار بروزرسانی شد.`;
           return;
         }
       } catch (e) {}
     }
 
-    msgEl.innerText = '⚠️ دریافت خودکار از TGJU انجام نشد؛ روی دکمه «باز کردن TGJU» بزنید و عدد را دستی وارد کنید.';
+    // اگر اینترنت/پروکسی در دسترس نبود، همچنان بدهی‌های طلا/دلار را با نرخ فعلی داخل کادر همگام می‌کند
+    refreshDebtRialSnapshots();
+    saveState();
+    msgEl.innerText = '⚠️ اتصال آنلاین به TGJU برقرار نشد، اما بدهی‌های طلا و دلار بر اساس نرخ فعلی داخل کادرها بروزرسانی شدند. می‌توانید با «باز کردن TGJU» نرخ روز را دستی وارد کنید.';
   }
 
   function addCustomExpenseCategory() {
@@ -737,7 +774,7 @@
     const desc = document.getElementById('exp-desc').value.trim();
 
     if (!state.accounts.length) return alert('ابتدا در تب «حساب‌ها» یک حساب تعریف کنید.');
-    if (isNaN(amount) || amount <= 0) return alert('مبلغ هزینه معتبر وارد کنید.');
+    if (isNaN(amount) || amount <= 0) return alert('مبلغ هزینه معتبر (به ریال) وارد کنید.');
 
     const acc = state.accounts.find(a => a.id === accId) || state.accounts[0];
     acc.balance = Number(acc.balance || 0) - amount;
@@ -757,7 +794,7 @@
     saveState();
     document.getElementById('exp-amount').value = '';
     document.getElementById('exp-desc').value = '';
-    alert(`هزینه ثبت شد. موجودی فعلی ${acc.name}: ${formatMoney(acc.balance)}`);
+    alert(`هزینه ثبت شد. موجودی فعلی ${acc.name}: ${formatRial(acc.balance)}`);
   }
 
   function addIncome() {
@@ -767,7 +804,7 @@
     const desc = document.getElementById('inc-desc').value.trim();
 
     if (!state.accounts.length) return alert('ابتدا در تب «حساب‌ها» یک حساب تعریف کنید.');
-    if (isNaN(amount) || amount <= 0) return alert('مبلغ درآمد معتبر وارد کنید.');
+    if (isNaN(amount) || amount <= 0) return alert('مبلغ درآمد معتبر (به ریال) وارد کنید.');
 
     const acc = state.accounts.find(a => a.id === accId) || state.accounts[0];
     acc.balance = Number(acc.balance || 0) + amount;
@@ -787,7 +824,7 @@
     saveState();
     document.getElementById('inc-amount').value = '';
     document.getElementById('inc-desc').value = '';
-    alert(`درآمد (${incomeType}) ثبت شد. موجودی فعلی ${acc.name}: ${formatMoney(acc.balance)}`);
+    alert(`درآمد (${incomeType}) ثبت شد. موجودی فعلی ${acc.name}: ${formatRial(acc.balance)}`);
   }
 
   function deleteTransaction(id) {
@@ -817,7 +854,7 @@
     const days = parseInt(document.getElementById('up-days').value, 10);
     const amount = parseFloat(document.getElementById('up-amount').value);
     if (!days || days <= 0) return alert('تعداد روز باقی‌مانده را معتبر وارد کنید.');
-    if (!amount || amount <= 0) return alert('مبلغ پیش‌بینی‌شده را وارد کنید.');
+    if (!amount || amount <= 0) return alert('مبلغ پیش‌بینی‌شده (به ریال) را وارد کنید.');
 
     const targetShamsi = getShamsiParts(new Date(Date.now() + days * 86400000));
     state.forecast.upcomingIncomes.push({
@@ -841,7 +878,7 @@
   function addPiggyAmount(debtId) {
     const input = document.getElementById(`piggy-input-${debtId}`);
     const amt = parseFloat(input.value);
-    if (!amt || amt <= 0) return alert('مبلغ خرده‌پول را وارد کنید.');
+    if (!amt || amt <= 0) return alert('مبلغ خرده‌پول (به ریال) را وارد کنید.');
     state.piggyBanks[debtId] = (Number(state.piggyBanks[debtId]) || 0) + amt;
     input.value = '';
     saveState();
@@ -854,35 +891,50 @@
     if (saved <= 0) return alert('در قلک این بدهی مبلغی جمع نشده است.');
 
     if (d.type === 'GOLD') {
-      if (!state.rates.gold || state.rates.gold <= 0) return alert('ابتدا نرخ هر گرم طلا را تنظیم کنید.');
+      if (!state.rates.gold || state.rates.gold <= 0) return alert('ابتدا نرخ هر گرم طلا را به ریال تنظیم کنید.');
       const gramsToSettle = Math.min(Number(d.amount) || 0, saved / state.rates.gold);
-      const usedToman = Math.round(gramsToSettle * state.rates.gold);
+      const usedRial = Math.round(gramsToSettle * state.rates.gold);
       d.amount = Math.max(0, Number((Number(d.amount) - gramsToSettle).toFixed(4)));
-      state.piggyBanks[debtId] = Math.max(0, saved - usedToman);
-      state.paidHistory.push({ date: getShamsiParts().str, title: `${d.title} (از قلک طلا)`, amount: usedToman });
-      alert(`حدود ${gramsToSettle.toFixed(3)} گرم طلا (معادل ${formatMoney(usedToman)}) از بدهی طلا کسر شد.`);
+      state.piggyBanks[debtId] = Math.max(0, saved - usedRial);
+      refreshDebtRialSnapshots();
+      state.paidHistory.push({ date: getShamsiParts().str, title: `${d.title} (از قلک طلا)`, amount: usedRial });
+      alert(`مقدار ${formatGoldWeight(gramsToSettle)} طلا (معادل ${formatRial(usedRial)}) از بدهی طلا کسر شد.`);
     } else {
       const cashToSettle = Math.min(Number(d.amount) || 0, saved);
       d.amount = Math.max(0, (Number(d.amount) || 0) - cashToSettle);
       state.piggyBanks[debtId] = Math.max(0, saved - cashToSettle);
       state.paidHistory.push({ date: getShamsiParts().str, title: `${d.title} (از قلک نقدی)`, amount: cashToSettle });
-      alert(`${formatMoney(cashToSettle)} از بدهی نقدی تسویه شد.`);
+      alert(`${formatRial(cashToSettle)} از بدهی نقدی تسویه شد.`);
     }
     saveState();
   }
 
   function toggleDebtFields() {
     const type = document.getElementById('d-type').value;
+    const bankBox = document.getElementById('bank-only-fields');
+    const promiseBox = document.getElementById('promise-only-fields');
+    const goldBox = document.getElementById('gold-only-fields');
+    const amountBox = document.getElementById('field-amount');
+
     if (type === 'BANK') {
-      document.getElementById('bank-only-fields').style.display = 'grid';
-      document.getElementById('promise-only-fields').style.display = 'none';
-      document.getElementById('field-amount').style.display = 'none';
+      bankBox.style.display = 'grid';
+      promiseBox.style.display = 'none';
+      goldBox.style.display = 'none';
+      amountBox.style.display = 'none';
+    } else if (type === 'GOLD') {
+      bankBox.style.display = 'none';
+      promiseBox.style.display = 'block';
+      goldBox.style.display = 'block';
+      amountBox.style.display = 'none';
     } else {
-      document.getElementById('bank-only-fields').style.display = 'none';
-      document.getElementById('promise-only-fields').style.display = 'block';
-      document.getElementById('field-amount').style.display = 'block';
+      bankBox.style.display = 'none';
+      promiseBox.style.display = 'block';
+      goldBox.style.display = 'none';
+      amountBox.style.display = 'block';
       document.getElementById('lbl-amount').innerText =
-        type === 'GOLD' ? 'مقدار طلا (گرم)' : (type === 'USD' ? 'مقدار دلار' : 'مبلغ کل قرض (تومان)');
+        type === 'USD' ? 'مقدار دلار (دلار)' : 'مبلغ کل قرض نقدی (ریال)';
+      document.getElementById('d-amount').placeholder =
+        type === 'USD' ? 'مثلاً 500' : 'مثلاً 50000000';
     }
   }
 
@@ -893,10 +945,21 @@
     const type = document.getElementById('d-type').value;
     const priority = parseInt(document.getElementById('d-priority').value, 10);
 
+    let amount = 0;
+    if (type === 'GOLD') {
+      const grams = parseFloat(document.getElementById('d-gold-gram').value) || 0;
+      const soot = parseFloat(document.getElementById('d-gold-soot').value) || 0;
+      amount = Number((grams + (soot / 1000)).toFixed(4));
+      if (amount <= 0) return alert('لطفاً مقدار گرم یا سوت طلا را وارد کنید.');
+    } else if (type === 'USD' || type === 'CASH') {
+      amount = parseFloat(document.getElementById('d-amount').value) || 0;
+      if (amount <= 0) return alert('لطفاً مقدار بدهی را وارد کنید.');
+    }
+
     const debt = {
       id: Date.now(),
       title, owner, type, priority,
-      amount: parseFloat(document.getElementById('d-amount').value) || 0,
+      amount,
       installment: parseFloat(document.getElementById('d-installment').value) || 0,
       monthsLeft: parseInt(document.getElementById('d-months').value, 10) || 0,
       dueDay: parseInt(document.getElementById('d-due-day').value, 10) || 1,
@@ -906,9 +969,12 @@
     };
 
     state.debts.push(debt);
+    refreshDebtRialSnapshots();
     saveState();
     document.getElementById('d-title').value = '';
     document.getElementById('d-amount').value = '';
+    document.getElementById('d-gold-gram').value = '';
+    document.getElementById('d-gold-soot').value = '';
     document.getElementById('d-installment').value = '';
     document.getElementById('d-months').value = '';
     document.getElementById('d-promise-date').value = '';
@@ -931,11 +997,17 @@
       d.monthsLeft = parseInt(document.getElementById(`edit-months-${id}`).value, 10) || 0;
       d.dueDay = parseInt(document.getElementById(`edit-due-${id}`).value, 10) || 1;
       d.overdue = parseInt(document.getElementById(`edit-overdue-${id}`).value, 10) || 0;
+    } else if (d.type === 'GOLD') {
+      const eg = parseFloat(document.getElementById(`edit-gold-g-${id}`).value) || 0;
+      const es = parseFloat(document.getElementById(`edit-gold-s-${id}`).value) || 0;
+      d.amount = Number((eg + (es / 1000)).toFixed(4));
+      d.promiseDate = document.getElementById(`edit-promise-${id}`).value.trim();
     } else {
       d.amount = parseFloat(document.getElementById(`edit-amt-${id}`).value) || 0;
       d.promiseDate = document.getElementById(`edit-promise-${id}`).value.trim();
     }
     editingDebtId = null;
+    refreshDebtRialSnapshots();
     saveState();
     alert('تغییرات بدهی ذخیره شد.');
   }
@@ -948,12 +1020,24 @@
       d.monthsLeft -= 1;
       if (d.overdue > 0) d.overdue -= 1;
       state.paidHistory.push({ date: getShamsiParts().str, title: d.title, amount: d.installment });
+    } else if (d.type === 'GOLD') {
+      const gPaid = parseFloat(prompt(`چه مقدار گرم از "${d.title}" پرداخت کردید؟ (اگر فقط سوت است عدد 0 بزنید)`, '0'));
+      if (gPaid === null || isNaN(gPaid) || gPaid < 0) return;
+      const sPaid = parseFloat(prompt(`چه مقدار سوت پرداخت کردید؟ (مثلاً 250 برای ۲۵۰ سوت)`, '0'));
+      if (sPaid === null || isNaN(sPaid) || sPaid < 0) return;
+      const totalGramsPaid = Number((gPaid + (sPaid / 1000)).toFixed(4));
+      if (totalGramsPaid <= 0) return alert('مقدار پرداختی باید بیشتر از صفر باشد.');
+      d.amount = Math.max(0, Number((Number(d.amount) - totalGramsPaid).toFixed(4)));
+      refreshDebtRialSnapshots();
+      state.paidHistory.push({ date: getShamsiParts().str, title: d.title, amount: Math.round(totalGramsPaid * state.rates.gold) });
     } else {
-      const paid = parseFloat(prompt(`چه مقدار از "${d.title}" را پرداخت کردید؟ (${d.type === 'GOLD' ? 'گرم' : d.type === 'USD' ? 'دلار' : 'تومان'})`));
+      const unitPrompt = d.type === 'USD' ? 'دلار' : 'ریال';
+      const paid = parseFloat(prompt(`چه مقدار از "${d.title}" را پرداخت کردید؟ (${unitPrompt})`));
       if (!paid || paid <= 0) return;
-      d.amount = Math.max(0, d.amount - paid);
-      const tomanVal = d.type === 'GOLD' ? paid * state.rates.gold : (d.type === 'USD' ? paid * state.rates.usd : paid);
-      state.paidHistory.push({ date: getShamsiParts().str, title: d.title, amount: tomanVal });
+      d.amount = Math.max(0, Number(d.amount) - paid);
+      refreshDebtRialSnapshots();
+      const rialVal = d.type === 'USD' ? Math.round(paid * state.rates.usd) : paid;
+      state.paidHistory.push({ date: getShamsiParts().str, title: d.title, amount: rialVal });
     }
     saveState();
   }
@@ -981,7 +1065,7 @@
   function quickAdjustBalance(id) {
     const acc = state.accounts.find(a => a.id === id);
     if (!acc) return;
-    const inputVal = prompt(`موجودی جدید برای حساب "${acc.name}" را وارد کنید (تومان):`, acc.balance);
+    const inputVal = prompt(`موجودی جدید برای حساب "${acc.name}" را وارد کنید (ریال):`, acc.balance);
     if (inputVal === null) return;
     const newBal = parseFloat(inputVal);
     if (isNaN(newBal)) return alert('عدد معتبر وارد کنید.');
@@ -995,10 +1079,10 @@
     saveState();
   }
 
-  function getDebtTomanValue(d) {
+  function getDebtRialValue(d) {
     if (d.type === 'BANK') return (Number(d.installment) || 0) * (Number(d.monthsLeft) || 0);
-    if (d.type === 'GOLD') return (Number(d.amount) || 0) * (Number(state.rates.gold) || 0);
-    if (d.type === 'USD') return (Number(d.amount) || 0) * (Number(state.rates.usd) || 0);
+    if (d.type === 'GOLD') return Math.round((Number(d.amount) || 0) * (Number(state.rates.gold) || 0));
+    if (d.type === 'USD') return Math.round((Number(d.amount) || 0) * (Number(state.rates.usd) || 0));
     return Number(d.amount) || 0;
   }
 
@@ -1011,23 +1095,14 @@
   function renderAll() {
     const today = getShamsiParts();
     const tomorrow = getShamsiParts(new Date(Date.now() + 86400000));
-    const unitLbl = getUnitLabel();
 
     document.getElementById('today-shamsi').innerText = today.str;
-    document.getElementById('currency-unit').value = state.currencyUnit;
     document.getElementById('rate-gold').value = state.rates.gold || '';
     document.getElementById('rate-usd').value = state.rates.usd || '';
-    document.getElementById('lbl-rate-gold').innerText = `هر گرم طلای ۱۸ عیار (${unitLbl})`;
-    document.getElementById('lbl-rate-usd').innerText = `هر دلار آزاد (${unitLbl})`;
-    document.getElementById('lbl-exp-amount').innerText = `مبلغ هزینه (${unitLbl})`;
-    document.getElementById('lbl-inc-amount').innerText = `مبلغ درآمد (${unitLbl})`;
-    document.getElementById('lbl-fc-salary-amt').innerText = `مبلغ پیش‌بینی حقوق (${unitLbl})`;
-    document.getElementById('lbl-fc-taxi-daily').innerText = `میانگین درآمد روزانه مسافربری (${unitLbl})`;
-    document.getElementById('lbl-up-amount').innerText = `مبلغ پیش‌بینی‌شده (${unitLbl})`;
 
     document.getElementById('rate-status-msg').innerText = state.rates.updatedAt
-      ? `آخرین ثبت نرخ: ${state.rates.updatedAt}`
-      : 'روی «دریافت از TGJU» بزنید یا نرخ روز را از سایت TGJU وارد کنید.';
+      ? `آخرین بروزرسانی نرخ و بدهی‌ها: ${state.rates.updatedAt}`
+      : 'روی «بروزرسانی آنلاین نرخ و بدهی‌ها» بزنید یا نرخ روز را به ریال از TGJU وارد کنید.';
 
     const prevExpCat = document.getElementById('exp-category').value;
     document.getElementById('exp-category').innerHTML = state.expenseCategories
@@ -1054,12 +1129,12 @@
 
       if (d.type === 'BANK') {
         if (d.overdue > 0) {
-          alertsHtml += `<div class="alert-box">⚠️ <b>معوقه بانکی:</b> وام «${d.title}» دارای <b>${d.overdue} قسط معوقه</b> (معادل ${formatMoney(d.overdue * d.installment)}) است.</div>`;
+          alertsHtml += `<div class="alert-box">⚠️ <b>معوقه بانکی:</b> وام «${d.title}» دارای <b>${d.overdue} قسط معوقه</b> (معادل ${formatRial(d.overdue * d.installment)}) است.</div>`;
         }
         if (Number(d.dueDay) === today.d) {
-          alertsHtml += `<div class="alert-box">🚨 <b>سررسید امروز:</b> قسط «${d.title}» (به نام ${d.owner}) به مبلغ ${formatMoney(d.installment)} امروز سررسید است!</div>`;
+          alertsHtml += `<div class="alert-box">🚨 <b>سررسید امروز:</b> قسط «${d.title}» (به نام ${d.owner}) به مبلغ ${formatRial(d.installment)} امروز سررسید است!</div>`;
         } else if (Number(d.dueDay) === tomorrow.d) {
-          alertsHtml += `<div class="warn-alert-box">⏰ <b>یادآوری فردا:</b> فردا سررسید قسط «${d.title}» (به نام ${d.owner}) به مبلغ ${formatMoney(d.installment)} است.</div>`;
+          alertsHtml += `<div class="warn-alert-box">⏰ <b>یادآوری فردا:</b> فردا سررسید قسط «${d.title}» (به نام ${d.owner}) به مبلغ ${formatRial(d.installment)} است.</div>`;
         }
       } else if (d.promiseDate) {
         if (d.promiseDate === today.str) {
@@ -1075,11 +1150,11 @@
     const totalGoldGrams = goldDebts.reduce((s, x) => s + Number(x.amount || 0), 0);
     const smartBox = document.getElementById('smart-gold-advice');
     if (totalGoldGrams > 0 && state.rates.gold > 0) {
-      const sampleBudget = 1000000;
-      const buyableGrams = (sampleBudget / state.rates.gold).toFixed(3);
-      smartBox.innerHTML = `💡 <b>مشاور هوشمند طلا:</b> مجموع بدهی طلای شما <b>${totalGoldGrams} گرم</b> است. تبدیل پله‌ای مبالغی مثل <b>${formatMoney(sampleBudget)}</b> (معادل حدود <b>${buyableGrams} گرم</b>) به کاهش ریسک نوسان نرخ کمک می‌کند.`;
+      const sampleBudget = 10000000;
+      const buyableGrams = sampleBudget / state.rates.gold;
+      smartBox.innerHTML = `💡 <b>مشاور هوشمند طلا:</b> مجموع بدهی طلای شما <b>${formatGoldWeight(totalGoldGrams)}</b> (معادل <b>${formatRial(totalGoldGrams * state.rates.gold)}</b>) است. کنار گذاشتن پله‌ای مبلغی مثل <b>${formatRial(sampleBudget)}</b> معادل حدود <b>${formatGoldWeight(buyableGrams)}</b> از بدهی را پوشش می‌دهد.`;
     } else {
-      smartBox.innerHTML = `💡 با دریافت یا ثبت نرخ طلا و دلار از TGJU، ارزش تومانی بدهی‌های ارزی/طلایی و پیشنهاد پله‌ای محاسبه می‌شود.`;
+      smartBox.innerHTML = `💡 با بروزرسانی یا ثبت نرخ ریالی طلا و دلار از TGJU، ارزش ریالی بدهی‌های طلا (گرم و سوت) و دلار به‌صورت خودکار محاسبه و بروز می‌شود.`;
     }
 
     const sumAccounts = state.accounts.reduce((s, a) => s + Number(a.balance || 0), 0);
@@ -1087,7 +1162,7 @@
     const sumMonthlyLoans = bankDebts.reduce((s, d) => s + Number(d.installment || 0), 0);
     const sumTotalLoans = bankDebts.reduce((s, d) => s + (Number(d.installment || 0) * Number(d.monthsLeft || 0)), 0);
     const personalDebts = state.debts.filter(d => d.type !== 'BANK' && d.amount > 0);
-    const sumPersonalDebts = personalDebts.reduce((s, d) => s + getDebtTomanValue(d), 0);
+    const sumPersonalDebts = personalDebts.reduce((s, d) => s + getDebtRialValue(d), 0);
 
     const thisMonthPrefix = `${today.y}/${String(today.m).padStart(2,'0')}`;
     const monthExpTxs = state.transactions.filter(t => t.type === 'EXPENSE' && t.date.startsWith(thisMonthPrefix));
@@ -1098,22 +1173,33 @@
       .filter(t => t.type === 'INCOME_TAXI' || t.incomeType === 'مسافربری')
       .reduce((s, t) => s + Number(t.amount || 0), 0);
 
-    document.getElementById('sum-accounts').innerText = formatMoney(sumAccounts);
-    document.getElementById('sum-monthly-loans').innerText = formatMoney(sumMonthlyLoans);
-    document.getElementById('sum-total-loans').innerText = formatMoney(sumTotalLoans);
-    document.getElementById('sum-month-expense').innerText = formatMoney(monthExpenses);
-    document.getElementById('exp-month-total').innerText = `خرج این ماه: ${formatMoney(monthExpenses)}`;
-    document.getElementById('inc-month-total').innerText = `درآمد واقعی این ماه: ${formatMoney(monthActualIncome)}`;
+    document.getElementById('sum-accounts').innerText = formatRial(sumAccounts);
+    document.getElementById('sum-monthly-loans').innerText = formatRial(sumMonthlyLoans);
+    document.getElementById('sum-total-loans').innerText = formatRial(sumTotalLoans);
+    document.getElementById('sum-month-expense').innerText = formatRial(monthExpenses);
+    document.getElementById('exp-month-total').innerText = `خرج این ماه: ${formatRial(monthExpenses)}`;
+    document.getElementById('inc-month-total').innerText = `درآمد واقعی این ماه: ${formatRial(monthActualIncome)}`;
 
     const sortedDebts = [...state.debts]
       .filter(d => (d.type === 'BANK' ? d.monthsLeft > 0 : d.amount > 0))
       .sort((a, b) => (Number(a.priority) - Number(b.priority)) || ((Number(b.overdue) || 0) - (Number(a.overdue) || 0)) || ((Number(a.dueDay) || 99) - (Number(b.dueDay) || 99)));
 
     const renderDebtCard = (d, allowEdit = false) => {
-      const tomanTotal = getDebtTomanValue(d);
-      const subInfo = d.type === 'BANK'
-        ? `قسط: ${formatMoney(d.installment)} | ${d.monthsLeft} قسط مانده | روز ${d.dueDay}ام ماه ${d.overdue > 0 ? `| <b style="color:red">${d.overdue} معوقه</b>` : ''}`
-        : `مانده: ${d.amount} ${d.type === 'GOLD' ? 'گرم' : d.type === 'USD' ? 'دلار' : getUnitLabel()} (معادل ${formatMoney(tomanTotal)}) ${d.promiseDate ? `| قول سررسید: <b>${d.promiseDate}</b>` : ''}`;
+      const rialTotal = getDebtRialValue(d);
+      let subInfo = '';
+      if (d.type === 'BANK') {
+        subInfo = `قسط: ${formatRial(d.installment)} | ${d.monthsLeft} قسط مانده | روز ${d.dueDay}ام ماه ${d.overdue > 0 ? `| <b style="color:red">${d.overdue} معوقه</b>` : ''}`;
+      } else if (d.type === 'GOLD') {
+        subInfo = `مقدار بدهی: <b>${formatGoldWeight(d.amount)}</b> | معادل روز: <b>${formatRial(rialTotal)}</b> ${d.promiseDate ? `| قول سررسید: <b>${d.promiseDate}</b>` : ''}`;
+      } else if (d.type === 'USD') {
+        subInfo = `مقدار بدهی: <b>${Number(d.amount).toLocaleString('fa-IR')} دلار</b> | معادل روز: <b>${formatRial(rialTotal)}</b> ${d.promiseDate ? `| قول سررسید: <b>${d.promiseDate}</b>` : ''}`;
+      } else {
+        subInfo = `مانده نقدی: <b>${formatRial(d.amount)}</b> ${d.promiseDate ? `| قول سررسید: <b>${d.promiseDate}</b>` : ''}`;
+      }
+
+      const totalSootEdit = Math.round((Number(d.amount) || 0) * 1000);
+      const editGramVal = Math.floor(totalSootEdit / 1000);
+      const editSootVal = totalSootEdit % 1000;
 
       const isEditing = allowEdit && editingDebtId === d.id;
       const editHtml = isEditing ? `
@@ -1129,17 +1215,24 @@
           </select>
           ${d.type === 'BANK' ? `
             <div class="grid-2">
-              <div><label>قسط ماهانه</label><input type="number" id="edit-inst-${d.id}" value="${d.installment}"></div>
+              <div><label>قسط ماهانه (ریال)</label><input type="number" id="edit-inst-${d.id}" value="${d.installment}"></div>
               <div><label>اقساط مانده</label><input type="number" id="edit-months-${d.id}" value="${d.monthsLeft}"></div>
               <div><label>روز سررسید</label><input type="number" id="edit-due-${d.id}" value="${d.dueDay}"></div>
               <div><label>تعداد معوقه</label><input type="number" id="edit-overdue-${d.id}" value="${d.overdue || 0}"></div>
             </div>
+          ` : (d.type === 'GOLD' ? `
+            <div class="grid-2">
+              <div><label>گرم طلا</label><input type="number" min="0" step="1" id="edit-gold-g-${d.id}" value="${editGramVal}"></div>
+              <div><label>سوت طلا</label><input type="number" min="0" max="999" step="1" id="edit-gold-s-${d.id}" value="${editSootVal}"></div>
+            </div>
+            <label>تاریخ قول سررسید</label>
+            <input type="text" id="edit-promise-${d.id}" value="${d.promiseDate || ''}">
           ` : `
             <div class="grid-2">
-              <div><label>مقدار باقیمانده</label><input type="number" step="any" id="edit-amt-${d.id}" value="${d.amount}"></div>
+              <div><label>مقدار باقیمانده (${d.type === 'USD' ? 'دلار' : 'ریال'})</label><input type="number" step="any" id="edit-amt-${d.id}" value="${d.amount}"></div>
               <div><label>تاریخ قول سررسید</label><input type="text" id="edit-promise-${d.id}" value="${d.promiseDate || ''}"></div>
             </div>
-          `}
+          `)}
           <button class="btn-success btn-sm" onclick="saveEditedDebt(${d.id})">💾 ذخیره تغییرات</button>
           <button class="btn-secondary" onclick="startEditDebt(${d.id})">انصراف</button>
         </div>
@@ -1155,6 +1248,7 @@
             </div>
           </div>
           <div style="font-size:12px; color:#475569; margin:6px 0;">${subInfo}</div>
+          ${(d.type === 'GOLD' || d.type === 'USD') && d.rateUpdatedAt ? `<div style="font-size:10px; color:#0284c7; margin-bottom:4px;">🔄 بروزشده با نرخ ${formatRial(d.rateSnapshot)} در ${d.rateUpdatedAt}</div>` : ''}
           ${d.note ? `<div style="font-size:11px; color:#64748b; margin-bottom:6px;">📝 ${d.note}</div>` : ''}
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn-success btn-sm" onclick="payInstallment(${d.id})">✅ ثبت پرداخت</button>
@@ -1176,7 +1270,7 @@
     const prevExpAcc = document.getElementById('exp-account').value;
     const prevIncAcc = document.getElementById('inc-account').value;
     const accOptionsHtml = state.accounts
-      .map(a => `<option value="${a.id}">${a.name} (مانده: ${formatMoney(a.balance)})</option>`)
+      .map(a => `<option value="${a.id}">${a.name} (مانده: ${formatRial(a.balance)})</option>`)
       .join('');
     document.getElementById('exp-account').innerHTML = accOptionsHtml;
     document.getElementById('inc-account').innerHTML = accOptionsHtml;
@@ -1188,7 +1282,7 @@
         `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
           <span>${a.name}</span>
           <div style="display:flex; align-items:center; gap:6px;">
-            <b style="color:${Number(a.balance) < 0 ? 'var(--danger)' : 'var(--success)'}">${formatMoney(a.balance)}</b>
+            <b style="color:${Number(a.balance) < 0 ? 'var(--danger)' : 'var(--success)'}">${formatRial(a.balance)}</b>
             <button class="btn-secondary" onclick="quickAdjustBalance(${a.id})">اصلاح مانده</button>
             <button class="btn-danger" onclick="deleteAccount(${a.id})">حذف</button>
           </div>
@@ -1204,7 +1298,7 @@
         `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9; font-size:12px;">
           <div><b>${t.desc}</b><br><span style="color:#64748b">${t.date} | دسته: ${t.category} | حساب: ${t.accountName}</span></div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <span style="color:var(--danger); font-weight:bold;">-${formatMoney(t.amount)}</span>
+            <span style="color:var(--danger); font-weight:bold;">-${formatRial(t.amount)}</span>
             <button class="btn-danger" onclick="deleteTransaction(${t.id})">حذف</button>
           </div>
         </div>`
@@ -1216,7 +1310,7 @@
         `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9; font-size:12px;">
           <div><b>${t.desc}</b><br><span style="color:#64748b">${t.date} | نوع: ${t.incomeType || 'درآمد'} | حساب: ${t.accountName}</span></div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <span style="color:var(--success); font-weight:bold;">+${formatMoney(t.amount)}</span>
+            <span style="color:var(--success); font-weight:bold;">+${formatRial(t.amount)}</span>
             <button class="btn-danger" onclick="deleteTransaction(${t.id})">حذف</button>
           </div>
         </div>`
@@ -1230,7 +1324,7 @@
     document.getElementById('upcoming-incomes-list').innerHTML = state.forecast.upcomingIncomes.length
       ? state.forecast.upcomingIncomes.map(u =>
         `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #e2e8f0; font-size:12px;">
-          <span>📌 <b>${u.title}</b>: ${formatMoney(u.amount)} (حدود ${u.daysFromNow} روز دیگر - ${u.targetDate})</span>
+          <span>📌 <b>${u.title}</b>: ${formatRial(u.amount)} (حدود ${u.daysFromNow} روز دیگر - ${u.targetDate})</span>
           <button class="btn-danger" onclick="deleteUpcomingIncome(${u.id})">حذف</button>
         </div>`
       ).join('')
@@ -1242,11 +1336,11 @@
     const taxiDiff = monthTaxiActual - ((Number(state.forecast.dailyTaxiEstimate) || 0) * Math.max(1, today.d));
 
     document.getElementById('forecast-comparison-box').innerHTML = `
-      <b>📈 مقایسه درآمد پیش‌بینی‌شده و واقعی:</b><br>
-      • درآمد واقعی ثبت‌شده این ماه: <b>${formatMoney(monthActualIncome)}</b> (مسافربری واقعی: <b>${formatMoney(monthTaxiActual)}</b>)<br>
-      • جمع پیش‌بینی درآمدها (حقوق + ۳۰ روز مسافربری + درآمدهای آینده): <b>${formatMoney(totalExpectedMonth)}</b><br>
-      • وضعیت مسافربری تا روز ${today.d}ام نسبت به پیش‌بینی روزانه: <b style="color:${taxiDiff >= 0 ? 'var(--success)' : 'var(--warning)'}">${taxiDiff >= 0 ? '+' : ''}${formatMoney(taxiDiff)}</b><br>
-      • نقدینگی در دسترس کل حساب‌ها: <b>${formatMoney(sumAccounts)}</b>
+      <b>📈 مقایسه درآمد پیش‌بینی‌شده و واقعی (به ریال):</b><br>
+      • درآمد واقعی ثبت‌شده این ماه: <b>${formatRial(monthActualIncome)}</b> (مسافربری واقعی: <b>${formatRial(monthTaxiActual)}</b>)<br>
+      • جمع پیش‌بینی درآمدها (حقوق + ۳۰ روز مسافربری + درآمدهای آینده): <b>${formatRial(totalExpectedMonth)}</b><br>
+      • وضعیت مسافربری تا روز ${today.d}ام نسبت به پیش‌بینی روزانه: <b style="color:${taxiDiff >= 0 ? 'var(--success)' : 'var(--warning)'}">${taxiDiff >= 0 ? '+' : ''}${formatRial(taxiDiff)}</b><br>
+      • نقدینگی در دسترس کل حساب‌ها: <b>${formatRial(sumAccounts)}</b>
     `;
 
     let availableCash = Math.max(0, sumAccounts);
@@ -1304,7 +1398,7 @@
         return `
           <div class="debt-item ${getPriorityClass(d.priority)}">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-              <strong>${d.title} (${formatMoney(inst)})</strong>
+              <strong>${d.title} (${formatRial(inst)})</strong>
               <span class="tag ${shouldPayNow ? 'tag-pay' : 'tag-hold'}">${shouldPayNow ? '✅ پیشنهاد: پرداخت کن' : '⏸️ پیشنهاد: فعلاً نده'}</span>
             </div>
             <div style="font-size:11px; color:#64748b; margin-top:4px;">روز سررسید: ${d.dueDay}ام (${daysLeft} روز مانده) | ${getPriorityLabel(d.priority)}</div>
@@ -1321,16 +1415,16 @@
     } else {
       document.getElementById('piggy-targets-box').innerHTML = piggyDebts.map(d => {
         const saved = Number(state.piggyBanks[d.id]) || 0;
-        const targetToman = d.type === 'GOLD'
-          ? (Number(d.amount) || 0) * (Number(state.rates.gold) || 0)
+        const targetRial = d.type === 'GOLD'
+          ? Math.round((Number(d.amount) || 0) * (Number(state.rates.gold) || 0))
           : (Number(d.amount) || 0);
-        const pct = targetToman > 0 ? Math.min(100, Math.round((saved / targetToman) * 100)) : 0;
-        const equivalentGrams = (d.type === 'GOLD' && state.rates.gold > 0)
-          ? (saved / state.rates.gold).toFixed(3) + ' گرم'
+        const pct = targetRial > 0 ? Math.min(100, Math.round((saved / targetRial) * 100)) : 0;
+        const equivalentGold = (d.type === 'GOLD' && state.rates.gold > 0)
+          ? formatGoldWeight(saved / state.rates.gold)
           : '';
         const suggestedStep = d.type === 'GOLD'
-          ? Math.max(100000, Math.round((state.rates.gold || 4500000) * 0.05))
-          : Math.max(100000, Math.round((Number(d.amount) || 0) * 0.05));
+          ? Math.max(1000000, Math.round((state.rates.gold || 45000000) * 0.05))
+          : Math.max(1000000, Math.round((Number(d.amount) || 0) * 0.05));
 
         return `
           <div class="debt-item ${getPriorityClass(d.priority)}">
@@ -1339,18 +1433,18 @@
               <span class="tag">${getPriorityLabel(d.priority)}</span>
             </div>
             <div style="font-size:12px; color:#475569; margin-top:4px;">
-              باقیمانده بدهی: <b>${d.amount} ${d.type === 'GOLD' ? 'گرم' : getUnitLabel()}</b>
-              ${targetToman > 0 ? `(حدود ${formatMoney(targetToman)})` : ''}
+              باقیمانده بدهی: <b>${d.type === 'GOLD' ? formatGoldWeight(d.amount) : formatRial(d.amount)}</b>
+              ${d.type === 'GOLD' && targetRial > 0 ? `(حدود ${formatRial(targetRial)})` : ''}
             </div>
             <div style="font-size:12px; color:var(--success); margin-top:4px;">
-              جمع‌شده در قلک: <b>${formatMoney(saved)}</b> ${equivalentGrams ? `(معادل حدود <b>${equivalentGrams}</b>)` : ''} (${pct}٪)
+              جمع‌شده در قلک: <b>${formatRial(saved)}</b> ${equivalentGold ? `(معادل حدود <b>${equivalentGold}</b>)` : ''} (${pct}٪)
             </div>
             <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%;"></div></div>
             <div style="font-size:11px; color:#1e3a8a; margin-bottom:6px;">
-              💡 پیشنهاد خرده‌پس‌انداز مرحله‌ای: هر بار حدود <b>${formatMoney(suggestedStep)}</b> در قلک بگذارید تا فشار مالی ایجاد نشود.
+              💡 پیشنهاد خرده‌پس‌انداز مرحله‌ای: هر بار حدود <b>${formatRial(suggestedStep)}</b> در قلک بگذارید تا فشار مالی ایجاد نشود.
             </div>
             <div class="grid-2" style="margin-bottom:4px;">
-              <input type="number" id="piggy-input-${d.id}" placeholder="مبلغ خرده‌پول (${unitLbl})">
+              <input type="number" id="piggy-input-${d.id}" placeholder="مبلغ خرده‌پول (ریال)">
               <div style="display:flex; gap:6px;">
                 <button class="btn-warning btn-sm" style="flex:1;" onclick="addPiggyAmount(${d.id})">➕ واریز به قلک</button>
                 <button class="btn-success btn-sm" style="flex:1;" onclick="settleFromPiggy(${d.id})">✅ کسر از بدهی</button>
@@ -1365,13 +1459,13 @@
     const totalOverdue = bankDebts.reduce((s, d) => s + ((Number(d.overdue) || 0) * (Number(d.installment) || 0)), 0);
 
     document.getElementById('report-summary').innerHTML = `
-      • <b>واحد نمایش فعلی:</b> ${unitLbl}<br>
-      • <b>مجموع کل باقیمانده وام‌های بانکی (تا پایان دوره):</b> ${formatMoney(sumTotalLoans)}<br>
-      • <b>مجموع معوقات بانکی فعلی:</b> <span style="color:var(--danger)">${formatMoney(totalOverdue)}</span><br>
-      • <b>کل بدهی‌های غیربانکی (طلا، دلار و قرض نقدی):</b> ${formatMoney(sumPersonalDebts)}<br>
-      • <b>مجموع مبالغی که تا امروز تسویه/پرداخت کرده‌اید:</b> <span style="color:var(--success)">${formatMoney(totalPaid)}</span><br>
-      • <b>هزینه خرج و مخارج زندگی در ماه جاری (${thisMonthPrefix}):</b> <span style="color:var(--danger)">${formatMoney(monthExpenses)}</span><br>
-      • <b>درآمد واقعی ثبت‌شده در ماه جاری:</b> <span style="color:var(--success)">${formatMoney(monthActualIncome)}</span>
+      • <b>واحد محاسبه و ثبت در کل برنامه:</b> ریال<br>
+      • <b>مجموع کل باقیمانده وام‌های بانکی (تا پایان دوره):</b> ${formatRial(sumTotalLoans)}<br>
+      • <b>مجموع معوقات بانکی فعلی:</b> <span style="color:var(--danger)">${formatRial(totalOverdue)}</span><br>
+      • <b>کل بدهی‌های غیربانکی (طلا، دلار و قرض نقدی):</b> ${formatRial(sumPersonalDebts)}<br>
+      • <b>مجموع مبالغی که تا امروز تسویه/پرداخت کرده‌اید:</b> <span style="color:var(--success)">${formatRial(totalPaid)}</span><br>
+      • <b>هزینه خرج و مخارج زندگی در ماه جاری (${thisMonthPrefix}):</b> <span style="color:var(--danger)">${formatRial(monthExpenses)}</span><br>
+      • <b>درآمد واقعی ثبت‌شده در ماه جاری:</b> <span style="color:var(--success)">${formatRial(monthActualIncome)}</span>
     `;
 
     const catMap = {};
@@ -1381,7 +1475,7 @@
     });
     const catEntries = Object.entries(catMap);
     document.getElementById('expense-breakdown').innerHTML = catEntries.length
-      ? catEntries.map(([k, v]) => `• <b>${k}:</b> ${formatMoney(v)}`).join('<br>')
+      ? catEntries.map(([k, v]) => `• <b>${k}:</b> ${formatRial(v)}`).join('<br>')
       : 'در این ماه هنوز هزینه‌ای ثبت نشده است.';
   }
 
@@ -1390,7 +1484,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `finance-backup-${getShamsiParts().str.replace(/\//g,'-')}.json`;
+    a.download = `finance-backup-rial-${getShamsiParts().str.replace(/\//g,'-')}.json`;
     a.click();
   }
 
@@ -1401,6 +1495,7 @@
     reader.onload = (e) => {
       try {
         state = JSON.parse(e.target.result);
+        refreshDebtRialSnapshots();
         saveState();
         alert('اطلاعات با موفقیت بازیابی شد!');
       } catch {
